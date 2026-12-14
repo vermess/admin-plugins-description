@@ -108,7 +108,7 @@ class Admin_Plugins_Description_Admin
 		wp_enqueue_script(
 			$this->plugin_name . '-scripts',
 			plugins_url('../assets/apd.js', __FILE__),
-			$asset_file['dependencies'],
+			array_merge($asset_file['dependencies'], array('jquery')),
 			$asset_file['version'],
 			true
 		);
