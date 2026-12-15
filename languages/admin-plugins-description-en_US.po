@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Admin Plugins Description 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/admin-plugins-"
 "description\n"
-"POT-Creation-Date: 2026-12-15T21:52:43+00:00\n"
+"POT-Creation-Date: 2026-12-15T22:12:15+00:00\n"
 "PO-Revision-Date: 2024-09-03 17:56+0200\n"
 "Last-Translator: Michał Robak <hello@michalrobak.com>\n"
 "Language-Team: \n"
@@ -53,37 +53,41 @@ msgstr "Something went wrong. Reload the page and try again."
 msgid "Add custom description..."
 msgstr "Add custom description..."
 
-#: admin/class-admin-plugins-description-admin.php:140
+#: admin/class-admin-plugins-description-admin.php:141
 msgid "Save plugin description"
 msgstr "Save plugin description"
 
-#: admin/class-admin-plugins-description-admin.php:141
+#: admin/class-admin-plugins-description-admin.php:142
+msgid "Cancel"
+msgstr "Cancel"
+
+#: admin/class-admin-plugins-description-admin.php:144
 msgid "Delete description"
 msgstr "Delete description"
 
-#: admin/class-admin-plugins-description-admin.php:149
+#: admin/class-admin-plugins-description-admin.php:152
 msgid "Add description"
 msgstr "Add description"
 
-#: admin/class-admin-plugins-description-admin.php:150
+#: admin/class-admin-plugins-description-admin.php:153
 msgid "Edit description"
 msgstr "Edit description"
 
-#: admin/class-admin-plugins-description-admin.php:160
-#: admin/class-admin-plugins-description-admin.php:194
+#: admin/class-admin-plugins-description-admin.php:163
+#: admin/class-admin-plugins-description-admin.php:197
 msgid "You are not allowed to manage plugin descriptions"
-msgstr ""
+msgstr "You are not allowed to manage plugin descriptions"
 
-#: admin/class-admin-plugins-description-admin.php:169
-#: admin/class-admin-plugins-description-admin.php:178
+#: admin/class-admin-plugins-description-admin.php:172
+#: admin/class-admin-plugins-description-admin.php:181
 msgid "Description cannot be empty"
 msgstr "Description cannot be empty"
 
-#: admin/class-admin-plugins-description-admin.php:174
-#: admin/class-admin-plugins-description-admin.php:205
+#: admin/class-admin-plugins-description-admin.php:177
+#: admin/class-admin-plugins-description-admin.php:208
 msgid "Plugin identifier is missing"
 msgstr "Plugin identifier is missing"
 
-#: admin/class-admin-plugins-description-admin.php:199
+#: admin/class-admin-plugins-description-admin.php:202
 msgid "There is no descriptions"
 msgstr "There is no descriptions"
