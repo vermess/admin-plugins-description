@@ -3,21 +3,7 @@
 /**
  * Fired when the plugin is uninstalled.
  *
- * When populating this file, consider the following flow
- * of control:
- *
- * - This method should be static
- * - Check if the $_REQUEST content actually is the plugin name
- * - Run an admin referrer check to make sure it goes through authentication
- * - Verify the output of $_GET makes sense
- * - Repeat with other user roles. Best directly by using the links/query string parameters.
- * - Repeat things for multisite. Once for a single site in the network, once sitewide.
- *
- * This file may be updated more in future version of the Boilerplate; however, this is the
- * general skeleton and outline for how the file should work.
- *
- * For more information, see the following discussion:
- * https://github.com/tommcfarlin/WordPress-Plugin-Boilerplate/pull/123#issuecomment-28541913
+ * Deletes all notes and the backup of the notes migrated from version 1.x.
  *
  * @link       https://michalrobak.pl
  * @since      1.0.0
@@ -28,4 +14,23 @@
 // If uninstall not called from WordPress, then exit.
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
+}
+
+if ( is_multisite() ) {
+	$apd_site_ids = get_sites(
+		array(
+			'fields' => 'ids',
+			'number' => 0,
+		)
+	);
+
+	foreach ( $apd_site_ids as $apd_site_id ) {
+		switch_to_blog( $apd_site_id );
+		delete_option( 'apd-descriptions' );
+		delete_option( 'apd-descriptions-backup' );
+		restore_current_blog();
+	}
+} else {
+	delete_option( 'apd-descriptions' );
+	delete_option( 'apd-descriptions-backup' );
 }

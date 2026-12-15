@@ -5,34 +5,15 @@ import '../scss/index.scss';
     'use strict';
 
     /**
-     * All of the code for your admin-facing JavaScript source
-     * should reside in this file.
-     *
-     * Note: It has been assumed you will write jQuery code here, so the
-     * $ function reference has been prepared for usage within the scope
-     * of this function.
-     *
-     * This enables you to define handlers, for when the DOM is ready:
-     *
-     * $(function() {
-     *
-     * });
-     *
-     * When the window is loaded:
-     *
-     * $( window ).load(function() {
-     *
-     * });
-     *
-     * ...and/or other possibilities.
-     *
-     * Ideally, it is not considered best practise to attach more than a
-     * single DOM-ready or window-load handler for a particular page.
-     * Although scripts in the WordPress core, Plugins and Themes may be
-     * practising this, we should strive to set a better example in our own work.
+     * Show an error in the form. Uses the message sent by the server if there is
+     * one, a generic one otherwise (e.g. no connection or an expired session).
      */
+    function showError($form, response) {
+        const message = response && typeof response.data === 'string' ? response.data : apdData.error;
+        $form.find('.apd-error').text(message);
+    }
 
-    $(window).load(function () {
+    $(function () {
         $('.apd-link').each(function () {
             if ($(this).closest('.column-description').find('.apd-description').text().length > 0) {
                 $(this).closest('.column-description').find('.apd-link.edit').show();
@@ -52,7 +33,9 @@ import '../scss/index.scss';
         });
 
         $(".apd-button").on("click", function () {
-            const description = $(this).closest('.apd-form').find('.apd-textarea');
+            const $form = $(this).closest('.apd-form');
+            const description = $form.find('.apd-textarea');
+            $form.find('.apd-error').text('');
             $.ajax({
                 url: apdData.ajaxurl,
                 type: "POST",
@@ -63,20 +46,25 @@ import '../scss/index.scss';
                     description: description.val(),
                 },
                 success: function (response) {
+                    if (!response.success) {
+                        showError($form, response);
+                        return;
+                    }
                     $('.apd-button[data-apd-plugin="' + response.data.plugin + '"]').closest('.apd-form').addClass('hidden');
                     $('.apd-link[data-apd-plugin="' + response.data.plugin + '"]').closest('.column-description').find('.apd-description').text(response.data.description).show();
                     $('.apd-link[data-apd-plugin="' + response.data.plugin + '"]').closest('.column-description').find('.apd-delete-button').show();
                     $('.apd-link[data-apd-plugin="' + response.data.plugin + '"]').closest('.column-description').find('.apd-link.edit').show();
                     $('.apd-link[data-apd-plugin="' + response.data.plugin + '"]').closest('.column-description').find('.apd-link.add').hide();
                 },
-                error: function (response) {
-                    console.log("AJAX Error: " + response.data);
+                error: function (jqXHR) {
+                    showError($form, jqXHR.responseJSON);
                 },
             });
         });
 
         $(".apd-delete-button").on("click", function () {
-
+            const $form = $(this).closest('.apd-form');
+            $form.find('.apd-error').text('');
             $.ajax({
                 url: apdData.ajaxurl,
                 type: "POST",
@@ -86,6 +74,10 @@ import '../scss/index.scss';
                     plugin: $(this).data("apd-plugin"),
                 },
                 success: function (response) {
+                    if (!response.success) {
+                        showError($form, response);
+                        return;
+                    }
                     $('.apd-button[data-apd-plugin="' + response.data.plugin + '"]').closest('.apd-form').addClass('hidden');
                     $('.apd-link[data-apd-plugin="' + response.data.plugin + '"]').closest('.column-description').find('.apd-description').hide();
                     $('.apd-link[data-apd-plugin="' + response.data.plugin + '"]').closest('.column-description').find('.apd-delete-button').hide();
@@ -93,8 +85,8 @@ import '../scss/index.scss';
                     $('.apd-link[data-apd-plugin="' + response.data.plugin + '"]').closest('.column-description').find('.apd-link.add').show();
                     $('.apd-link[data-apd-plugin="' + response.data.plugin + '"]').closest('.column-description').find('.apd-link.edit').hide();
                 },
-                error: function (response) {
-                    console.log("AJAX Error: " + response.data);
+                error: function (jqXHR) {
+                    showError($form, jqXHR.responseJSON);
                 },
             });
         });
