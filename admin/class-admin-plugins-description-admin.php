@@ -137,7 +137,10 @@ class Admin_Plugins_Description_Admin
 		echo '<textarea type="textarea" class="apd-textarea" placeholder="' . esc_attr__('Add custom description...', 'admin-plugins-description') . '">' . esc_textarea($description) . '</textarea>';
 		echo '<div class="apd-error" role="alert"></div>';
 		echo '<div class="apd-buttons-container">';
-		echo '<button data-apd-plugin="' . esc_attr($plugin_file) . '" type="button" class="apd-button button button-primary">' . esc_html__('Save plugin description', 'admin-plugins-description') . '</button>';
+		echo '<div>';
+		echo '<button data-apd-plugin="' . esc_attr($plugin_file) . '" type="button" class="apd-button button button-primary">' . esc_html__('Save plugin description', 'admin-plugins-description') . '</button> ';
+		echo '<button type="button" class="apd-cancel-button button">' . esc_html__('Cancel', 'admin-plugins-description') . '</button>';
+		echo '</div>';
 		echo '<a data-apd-plugin="' . esc_attr($plugin_file) . '" type="button" class="apd-delete-button">' . esc_html__('Delete description', 'admin-plugins-description') . '</a>';
 		echo '</div>';
 		echo '</div>';

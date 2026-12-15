@@ -83,8 +83,8 @@ class Admin_Plugins_Description_Migration
 	/**
 	 * Get the keys version 1.x could have used for each installed plugin.
 	 *
-	 * The plugins list shows translated names, so a note may have been saved under
-	 * the original or the translated one.
+	 * Version 1.x used the name shown on the plugins list. It can be translated or
+	 * changed by a white label plugin, so all these variants are checked.
 	 *
 	 * @since    2.0.0
 	 * @return   array    Lists of old keys indexed by plugin file.
@@ -93,19 +93,26 @@ class Admin_Plugins_Description_Migration
 	{
 		$legacy_keys = array();
 
-		foreach (get_plugins() as $plugin_file => $plugin_data) {
+		$plugins = get_plugins();
+		// The filter WordPress applies to the plugins list, used to rename plugins.
+		$listed_plugins = apply_filters('all_plugins', $plugins);
+
+		foreach ($plugins as $plugin_file => $plugin_data) {
 			$translated = get_plugin_data(WP_PLUGIN_DIR . '/' . $plugin_file, false, true);
 
-			$legacy_keys[$plugin_file] = array_unique(array(
-				sanitize_title($translated['Name']),
-				sanitize_title($plugin_data['Name']),
-			));
+			$names = array($translated['Name'], $plugin_data['Name']);
+			if (isset($listed_plugins[$plugin_file]['Name'])) {
+				array_unshift($names, $listed_plugins[$plugin_file]['Name']);
+			}
+
+			// An empty key would match notes of unrelated plugins.
+			$legacy_keys[$plugin_file] = array_filter(array_unique(array_map('sanitize_title', $names)), 'strlen');
 		}
 
 		// Must-use plugins and drop-ins are listed on the same page.
 		foreach (get_mu_plugins() + get_dropins() as $plugin_file => $plugin_data) {
 			if (! isset($legacy_keys[$plugin_file])) {
-				$legacy_keys[$plugin_file] = array(sanitize_title($plugin_data['Name']));
+				$legacy_keys[$plugin_file] = array_filter(array(sanitize_title($plugin_data['Name'])), 'strlen');
 			}
 		}
 

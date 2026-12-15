@@ -62,6 +62,14 @@ import '../scss/index.scss';
             });
         });
 
+        $(".apd-cancel-button").on("click", function () {
+            const $form = $(this).closest('.apd-form');
+            // Discard unsaved changes and bring back the saved note.
+            $form.find('.apd-textarea').val($form.closest('.column-description').find('.apd-description').text());
+            $form.find('.apd-error').text('');
+            $form.addClass('hidden');
+        });
+
         $(".apd-delete-button").on("click", function () {
             const $form = $(this).closest('.apd-form');
             $form.find('.apd-error').text('');
@@ -79,7 +87,7 @@ import '../scss/index.scss';
                         return;
                     }
                     $('.apd-button[data-apd-plugin="' + response.data.plugin + '"]').closest('.apd-form').addClass('hidden');
-                    $('.apd-link[data-apd-plugin="' + response.data.plugin + '"]').closest('.column-description').find('.apd-description').hide();
+                    $('.apd-link[data-apd-plugin="' + response.data.plugin + '"]').closest('.column-description').find('.apd-description').text('').hide();
                     $('.apd-link[data-apd-plugin="' + response.data.plugin + '"]').closest('.column-description').find('.apd-delete-button').hide();
                     $('.apd-link[data-apd-plugin="' + response.data.plugin + '"]').closest('.column-description').find('.apd-textarea').val('').text('');
                     $('.apd-link[data-apd-plugin="' + response.data.plugin + '"]').closest('.column-description').find('.apd-link.add').show();
