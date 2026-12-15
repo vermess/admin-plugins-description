@@ -120,7 +120,7 @@ class Admin_Plugins_Description
 
 
 		/**
-		 * The class responsible for migrating notes saved by version 1.x.
+		 * The class responsible for migrating notes saved by version 1.0.
 		 */
 		require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-admin-plugins-description-migration.php';
 

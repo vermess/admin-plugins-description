@@ -1,23 +1,23 @@
 <?php
 
 /**
- * Moves notes saved by version 1.x to the current storage format.
+ * Moves notes saved by version 1.0 to the current storage format.
  *
  * @link       https://michalrobak.pl
- * @since      2.0.0
+ * @since      1.1.0
  *
  * @package    Admin_Plugins_Description
  * @subpackage Admin_Plugins_Description/includes
  */
 
 /**
- * Moves notes saved by version 1.x to the current storage format.
+ * Moves notes saved by version 1.0 to the current storage format.
  *
- * Version 1.x used sanitize_title( plugin name ) as the note key, now it is the
+ * Version 1.0 used sanitize_title( plugin name ) as the note key, now it is the
  * plugin file (e.g. akismet/akismet.php). The old keys never contain a dot, so
  * both formats can be told apart without storing a data version.
  *
- * @since      2.0.0
+ * @since      1.1.0
  * @package    Admin_Plugins_Description
  * @subpackage Admin_Plugins_Description/includes
  */
@@ -30,7 +30,7 @@ class Admin_Plugins_Description_Migration
 	 * Notes without a match (e.g. the plugin is not installed at the moment) stay
 	 * in the option and are checked again on the next visit to the plugins page.
 	 *
-	 * @since    2.0.0
+	 * @since    1.1.0
 	 */
 	public function migrate()
 	{
@@ -62,16 +62,16 @@ class Admin_Plugins_Description_Migration
 			return;
 		}
 
-		// Does nothing if the backup exists, so it always holds the original 1.x data.
+		// Does nothing if the backup exists, so it always holds the original 1.0 data.
 		add_option('apd-descriptions-backup', $legacy_notes, '', false);
 
 		update_option('apd-descriptions', array_diff_key($notes, $migrated), false);
 	}
 
 	/**
-	 * Check if a note key comes from version 1.x.
+	 * Check if a note key comes from version 1.0.
 	 *
-	 * @since    2.0.0
+	 * @since    1.1.0
 	 * @param    string|int    $key    The note key.
 	 * @return   bool
 	 */
@@ -81,12 +81,12 @@ class Admin_Plugins_Description_Migration
 	}
 
 	/**
-	 * Get the keys version 1.x could have used for each installed plugin.
+	 * Get the keys version 1.0 could have used for each installed plugin.
 	 *
-	 * Version 1.x used the name shown on the plugins list. It can be translated or
+	 * Version 1.0 used the name shown on the plugins list. It can be translated or
 	 * changed by a white label plugin, so all these variants are checked.
 	 *
-	 * @since    2.0.0
+	 * @since    1.1.0
 	 * @return   array    Lists of old keys indexed by plugin file.
 	 */
 	private function get_legacy_keys()

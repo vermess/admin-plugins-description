@@ -3,7 +3,7 @@
 /**
  * Fired when the plugin is uninstalled.
  *
- * Deletes all notes and the backup of the notes migrated from version 1.x.
+ * Deletes all notes and the backup of the notes migrated from version 1.0.
  *
  * @link       https://michalrobak.pl
  * @since      1.0.0
