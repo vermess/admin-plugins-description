@@ -59,9 +59,14 @@ class Admin_Plugins_Description_Admin
 	 * Register the stylesheets for the admin area.
 	 *
 	 * @since    1.0.0
+	 * @param    string    $hook_suffix    The current admin page.
 	 */
-	public function enqueue_styles()
+	public function enqueue_styles($hook_suffix)
 	{
+
+		if ('plugins.php' !== $hook_suffix) {
+			return;
+		}
 
 		/**
 		 * This function is provided for demonstration purposes only.
@@ -88,9 +93,14 @@ class Admin_Plugins_Description_Admin
 	 * Register the JavaScript for the admin area.
 	 *
 	 * @since    1.0.0
+	 * @param    string    $hook_suffix    The current admin page.
 	 */
-	public function enqueue_scripts()
+	public function enqueue_scripts($hook_suffix)
 	{
+
+		if ('plugins.php' !== $hook_suffix) {
+			return;
+		}
 
 		/**
 		 * This function is provided for demonstration purposes only.
@@ -112,7 +122,7 @@ class Admin_Plugins_Description_Admin
 			$asset_file['version'],
 			true
 		);
-		wp_localize_script($this->plugin_name . '-scripts', 'adminPluginsDesription', array('ajaxurl' => admin_url('admin-ajax.php'), 'nonce' => wp_create_nonce('apd-nonce')));
+		wp_localize_script($this->plugin_name . '-scripts', 'apdData', array('ajaxurl' => admin_url('admin-ajax.php'), 'nonce' => wp_create_nonce('apd-nonce')));
 	}
 
 	public function add_description_form($plugin_file, $plugin_data)
@@ -144,6 +154,10 @@ class Admin_Plugins_Description_Admin
 	{
 		check_ajax_referer('apd-nonce', 'nonce');
 
+		if (! current_user_can('activate_plugins')) {
+			wp_send_json_error(__('You are not allowed to manage plugin descriptions', 'admin-plugins-description'), 403);
+		}
+
 		$descriptions = get_option('apd-descriptions', array());
 		empty($descriptions) ? $descriptions = array() : $descriptions;
 
@@ -173,6 +187,10 @@ class Admin_Plugins_Description_Admin
 	public function handle_remove_description()
 	{
 		check_ajax_referer('apd-nonce', 'nonce');
+
+		if (! current_user_can('activate_plugins')) {
+			wp_send_json_error(__('You are not allowed to manage plugin descriptions', 'admin-plugins-description'), 403);
+		}
 
 		$descriptions = get_option('apd-descriptions', array());
 		if (empty($descriptions)) {

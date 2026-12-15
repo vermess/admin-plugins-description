@@ -54,11 +54,11 @@ import '../scss/index.scss';
         $(".apd-button").on("click", function () {
             const description = $(this).closest('.apd-form').find('.apd-textarea');
             $.ajax({
-                url: adminPluginsDesription.ajaxurl,
+                url: apdData.ajaxurl,
                 type: "POST",
                 data: {
-                    action: "send_ajax_request",
-                    nonce: adminPluginsDesription.nonce,
+                    action: "apd_save_note",
+                    nonce: apdData.nonce,
                     plugin: $(this).data("plugin"),
                     description: description.val(),
                 },
@@ -78,11 +78,11 @@ import '../scss/index.scss';
         $(".apd-delete-button").on("click", function () {
 
             $.ajax({
-                url: adminPluginsDesription.ajaxurl,
+                url: apdData.ajaxurl,
                 type: "POST",
                 data: {
-                    action: "remove_description",
-                    nonce: adminPluginsDesription.nonce,
+                    action: "apd_delete_note",
+                    nonce: apdData.nonce,
                     plugin: $(this).data("plugin"),
                 },
                 success: function (response) {
