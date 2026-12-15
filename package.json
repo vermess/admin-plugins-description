@@ -8,10 +8,12 @@
     "wpstart": "wp-scripts start --config webpack.config.js",
     "build": "npm-run-all --parallel wpbuild",
     "wpbuild": "wp-scripts build --config webpack.config.js",
-    "sync": "browser-sync start -p 'localhost' --files '**/*.php' 'build/*.js' 'build/*.css'"
+    "sync": "browser-sync start -p 'localhost' --files '**/*.php' 'build/*.js' 'build/*.css'",
+    "i18n": "bin/i18n.sh",
+    "release": "bin/build.sh"
   },
   "author": "Michał Robak",
-  "license": "ISC",
+  "license": "GPL-2.0-or-later",
   "devDependencies": {
     "@wordpress/scripts": "^30.1.0",
     "browser-sync": "^3.0.3",

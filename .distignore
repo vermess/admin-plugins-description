@@ -1,0 +1,36 @@
+# Patterns starting with "/" apply only to the plugin root
+# (without it rsync would also drop e.g. vendor/*/src).
+
+# Repository and configuration
+/.git
+/.github
+/.gitignore
+/.gitattributes
+/.distignore
+/.editorconfig
+/.prettierrc
+/.babelrc
+
+# Tooling and sources
+/bin
+/dist
+/svn-local
+/node_modules
+/src
+/vendor
+/package.json
+/package-lock.json
+/composer.json
+/composer.lock
+/webpack.config.js
+
+# Developer documentation
+/README.md
+/CLAUDE.md
+/docs
+
+# Source maps and junk files
+*.map
+*.log
+.DS_Store
+Thumbs.db
