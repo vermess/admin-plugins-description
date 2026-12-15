@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Admin Plugins Description 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/admin-plugins-"
 "description\n"
-"POT-Creation-Date: 2024-09-03T15:26:16+00:00\n"
+"POT-Creation-Date: 2026-12-15T20:48:04+00:00\n"
 "PO-Revision-Date: 2024-09-03 17:46+0200\n"
 "Last-Translator: Michał Robak <hello@michalrobak.com>\n"
 "Language-Team: Michał Robak hello@michalrobak.pl\n"
@@ -47,30 +47,36 @@ msgstr ""
 msgid "https://michalrobak.pl/"
 msgstr ""
 
-#: admin/class-admin-plugins-description-admin.php:112
+#: admin/class-admin-plugins-description-admin.php:123
 msgid "Add custom description..."
 msgstr "Dodaj niestandardowy opis..."
 
-#: admin/class-admin-plugins-description-admin.php:114
+#: admin/class-admin-plugins-description-admin.php:125
 msgid "Save plugin description"
 msgstr "Zapisz opis wtyczki"
 
-#: admin/class-admin-plugins-description-admin.php:115
+#: admin/class-admin-plugins-description-admin.php:126
 msgid "Delete description"
 msgstr "Usuń opis"
 
-#: admin/class-admin-plugins-description-admin.php:126
-msgid "Edit description"
-msgstr "Edytuj opis"
-
-#: admin/class-admin-plugins-description-admin.php:128
+#: admin/class-admin-plugins-description-admin.php:137
 msgid "Add description"
 msgstr "Dodaj opis"
 
-#: admin/class-admin-plugins-description-admin.php:144
+#: admin/class-admin-plugins-description-admin.php:138
+msgid "Edit description"
+msgstr "Edytuj opis"
+
+#: admin/class-admin-plugins-description-admin.php:153
+#: admin/class-admin-plugins-description-admin.php:162
 msgid "Description cannot be empty"
 msgstr "Opis nie może być pusty"
 
-#: admin/class-admin-plugins-description-admin.php:161
+#: admin/class-admin-plugins-description-admin.php:158
+#: admin/class-admin-plugins-description-admin.php:185
+msgid "Plugin identifier is missing"
+msgstr "Brak identyfikatora wtyczki"
+
+#: admin/class-admin-plugins-description-admin.php:179
 msgid "There is no descriptions"
 msgstr "Nie ma żadnych opisów"

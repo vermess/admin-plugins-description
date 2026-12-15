@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Admin Plugins Description 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/admin-plugins-"
 "description\n"
-"POT-Creation-Date: 2024-09-03T15:26:16+00:00\n"
+"POT-Creation-Date: 2026-12-15T20:48:04+00:00\n"
 "PO-Revision-Date: 2024-09-03 17:56+0200\n"
 "Last-Translator: Michał Robak <hello@michalrobak.com>\n"
 "Language-Team: \n"
@@ -45,30 +45,36 @@ msgstr "Michał Robak"
 msgid "https://michalrobak.pl/"
 msgstr "https://michalrobak.pl/"
 
-#: admin/class-admin-plugins-description-admin.php:112
+#: admin/class-admin-plugins-description-admin.php:123
 msgid "Add custom description..."
 msgstr "Add custom description..."
 
-#: admin/class-admin-plugins-description-admin.php:114
+#: admin/class-admin-plugins-description-admin.php:125
 msgid "Save plugin description"
 msgstr "Save plugin description"
 
-#: admin/class-admin-plugins-description-admin.php:115
+#: admin/class-admin-plugins-description-admin.php:126
 msgid "Delete description"
 msgstr "Delete description"
 
-#: admin/class-admin-plugins-description-admin.php:126
-msgid "Edit description"
-msgstr "Edit description"
-
-#: admin/class-admin-plugins-description-admin.php:128
+#: admin/class-admin-plugins-description-admin.php:137
 msgid "Add description"
 msgstr "Add description"
 
-#: admin/class-admin-plugins-description-admin.php:144
+#: admin/class-admin-plugins-description-admin.php:138
+msgid "Edit description"
+msgstr "Edit description"
+
+#: admin/class-admin-plugins-description-admin.php:153
+#: admin/class-admin-plugins-description-admin.php:162
 msgid "Description cannot be empty"
 msgstr "Description cannot be empty"
 
-#: admin/class-admin-plugins-description-admin.php:161
+#: admin/class-admin-plugins-description-admin.php:158
+#: admin/class-admin-plugins-description-admin.php:185
+msgid "Plugin identifier is missing"
+msgstr "Plugin identifier is missing"
+
+#: admin/class-admin-plugins-description-admin.php:179
 msgid "There is no descriptions"
 msgstr "There is no descriptions"
