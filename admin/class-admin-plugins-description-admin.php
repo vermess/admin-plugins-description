@@ -125,27 +125,24 @@ class Admin_Plugins_Description_Admin
 		wp_localize_script($this->plugin_name . '-scripts', 'apdData', array('ajaxurl' => admin_url('admin-ajax.php'), 'nonce' => wp_create_nonce('apd-nonce')));
 	}
 
-	public function add_description_form($plugin_file, $plugin_data)
+	public function add_description_form($plugin_file)
 	{
-		$description = $this->get_plugin_description(sanitize_title($plugin_data['Name']));
+		$description = $this->get_plugin_description($plugin_file);
 		echo '<div class="apd-description">' . esc_html($description) . '</div>';
 		echo '<div class="apd-form hidden">';
 		echo '<textarea type="textarea" class="apd-textarea" placeholder="' . esc_attr__('Add custom description...', 'admin-plugins-description') . '">' . esc_textarea($description) . '</textarea>';
 		echo '<div class="apd-buttons-container">';
-		echo '<button data-plugin="' . esc_attr(sanitize_title($plugin_data['Name'])) . '" type="button" class="apd-button button button-primary">' . esc_html__('Save plugin description', 'admin-plugins-description') . '</button>';
-		echo '<a data-plugin="' . esc_attr(sanitize_title($plugin_data['Name'])) . '" type="button" class="apd-delete-button">' . esc_html__('Delete description', 'admin-plugins-description') . '</a>';
+		echo '<button data-apd-plugin="' . esc_attr($plugin_file) . '" type="button" class="apd-button button button-primary">' . esc_html__('Save plugin description', 'admin-plugins-description') . '</button>';
+		echo '<a data-apd-plugin="' . esc_attr($plugin_file) . '" type="button" class="apd-delete-button">' . esc_html__('Delete description', 'admin-plugins-description') . '</a>';
 		echo '</div>';
 		echo '</div>';
 	}
 
-	public function add_description_link($links, $file)
+	public function add_description_link($links, $plugin_file)
 	{
-		$plugin_path = WP_PLUGIN_DIR . '/' . $file;
-		$plugin_data = get_plugin_data($plugin_path);
-		$plugin_name = sanitize_title($plugin_data['Name']);
 		$icon = '<span class="dashicons dashicons-edit"></span>';
-		$link_add  = '<span class="apd-link add" data-plugin="' . $plugin_name . '">' . $icon . __('Add description', 'admin-plugins-description') . '</span>';
-		$link_edit = '<span class="apd-link edit" data-plugin="' . $plugin_name . '">' . $icon . __('Edit description', 'admin-plugins-description') . '</span>';
+		$link_add  = '<span class="apd-link add" data-apd-plugin="' . esc_attr($plugin_file) . '">' . $icon . __('Add description', 'admin-plugins-description') . '</span>';
+		$link_edit = '<span class="apd-link edit" data-apd-plugin="' . esc_attr($plugin_file) . '">' . $icon . __('Edit description', 'admin-plugins-description') . '</span>';
 		$links[] = $link_add . $link_edit;
 		return $links;
 	}
@@ -162,7 +159,7 @@ class Admin_Plugins_Description_Admin
 		empty($descriptions) ? $descriptions = array() : $descriptions;
 
 		if (isset($_POST['description']) && !empty($_POST['description'])) {
-			$description = sanitize_text_field(wp_unslash($_POST['description']));
+			$description = sanitize_textarea_field(wp_unslash($_POST['description']));
 		} else {
 			wp_send_json_error(__('Description cannot be empty', 'admin-plugins-description'));
 		}

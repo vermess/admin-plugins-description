@@ -1,0 +1,114 @@
+<?php
+
+/**
+ * Moves notes saved by version 1.x to the current storage format.
+ *
+ * @link       https://michalrobak.pl
+ * @since      2.0.0
+ *
+ * @package    Admin_Plugins_Description
+ * @subpackage Admin_Plugins_Description/includes
+ */
+
+/**
+ * Moves notes saved by version 1.x to the current storage format.
+ *
+ * Version 1.x used sanitize_title( plugin name ) as the note key, now it is the
+ * plugin file (e.g. akismet/akismet.php). The old keys never contain a dot, so
+ * both formats can be told apart without storing a data version.
+ *
+ * @since      2.0.0
+ * @package    Admin_Plugins_Description
+ * @subpackage Admin_Plugins_Description/includes
+ */
+class Admin_Plugins_Description_Migration
+{
+
+	/**
+	 * Migrate the old notes that match an installed plugin.
+	 *
+	 * Notes without a match (e.g. the plugin is not installed at the moment) stay
+	 * in the option and are checked again on the next visit to the plugins page.
+	 *
+	 * @since    2.0.0
+	 */
+	public function migrate()
+	{
+		$notes = get_option('apd-descriptions', array());
+		if (! is_array($notes)) {
+			return;
+		}
+
+		$legacy_notes = array_filter($notes, array($this, 'is_legacy_key'), ARRAY_FILTER_USE_KEY);
+		if (empty($legacy_notes)) {
+			return;
+		}
+
+		$migrated = array();
+		foreach ($this->get_legacy_keys() as $plugin_file => $keys) {
+			foreach ($keys as $key) {
+				if (! isset($legacy_notes[$key])) {
+					continue;
+				}
+				// A note already saved in the new format is newer, so it wins.
+				if (! isset($notes[$plugin_file])) {
+					$notes[$plugin_file] = $legacy_notes[$key];
+				}
+				$migrated[$key] = true;
+			}
+		}
+
+		if (empty($migrated)) {
+			return;
+		}
+
+		// Does nothing if the backup exists, so it always holds the original 1.x data.
+		add_option('apd-descriptions-backup', $legacy_notes, '', false);
+
+		update_option('apd-descriptions', array_diff_key($notes, $migrated), false);
+	}
+
+	/**
+	 * Check if a note key comes from version 1.x.
+	 *
+	 * @since    2.0.0
+	 * @param    string|int    $key    The note key.
+	 * @return   bool
+	 */
+	private function is_legacy_key($key)
+	{
+		return '.php' !== substr((string) $key, -4);
+	}
+
+	/**
+	 * Get the keys version 1.x could have used for each installed plugin.
+	 *
+	 * The plugins list shows translated names, so a note may have been saved under
+	 * the original or the translated one.
+	 *
+	 * @since    2.0.0
+	 * @return   array    Lists of old keys indexed by plugin file.
+	 */
+	private function get_legacy_keys()
+	{
+		$legacy_keys = array();
+
+		foreach (get_plugins() as $plugin_file => $plugin_data) {
+			$translated = get_plugin_data(WP_PLUGIN_DIR . '/' . $plugin_file, false, true);
+
+			$legacy_keys[$plugin_file] = array_unique(array(
+				sanitize_title($translated['Name']),
+				sanitize_title($plugin_data['Name']),
+			));
+		}
+
+		// Must-use plugins and drop-ins are listed on the same page.
+		foreach (get_mu_plugins() + get_dropins() as $plugin_file => $plugin_data) {
+			if (! isset($legacy_keys[$plugin_file])) {
+				$legacy_keys[$plugin_file] = array(sanitize_title($plugin_data['Name']));
+			}
+		}
+
+		return $legacy_keys;
+	}
+}

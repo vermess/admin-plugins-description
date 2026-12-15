@@ -59,15 +59,15 @@ import '../scss/index.scss';
                 data: {
                     action: "apd_save_note",
                     nonce: apdData.nonce,
-                    plugin: $(this).data("plugin"),
+                    plugin: $(this).data("apd-plugin"),
                     description: description.val(),
                 },
                 success: function (response) {
-                    $('.apd-button[data-plugin="' + response.data.plugin + '"]').closest('.apd-form').addClass('hidden');
-                    $('.apd-link[data-plugin="' + response.data.plugin + '"]').closest('.column-description').find('.apd-description').text(response.data.description).show();
-                    $('.apd-link[data-plugin="' + response.data.plugin + '"]').closest('.column-description').find('.apd-delete-button').show();
-                    $('.apd-link[data-plugin="' + response.data.plugin + '"]').closest('.column-description').find('.apd-link.edit').show();
-                    $('.apd-link[data-plugin="' + response.data.plugin + '"]').closest('.column-description').find('.apd-link.add').hide();
+                    $('.apd-button[data-apd-plugin="' + response.data.plugin + '"]').closest('.apd-form').addClass('hidden');
+                    $('.apd-link[data-apd-plugin="' + response.data.plugin + '"]').closest('.column-description').find('.apd-description').text(response.data.description).show();
+                    $('.apd-link[data-apd-plugin="' + response.data.plugin + '"]').closest('.column-description').find('.apd-delete-button').show();
+                    $('.apd-link[data-apd-plugin="' + response.data.plugin + '"]').closest('.column-description').find('.apd-link.edit').show();
+                    $('.apd-link[data-apd-plugin="' + response.data.plugin + '"]').closest('.column-description').find('.apd-link.add').hide();
                 },
                 error: function (response) {
                     console.log("AJAX Error: " + response.data);
@@ -83,15 +83,15 @@ import '../scss/index.scss';
                 data: {
                     action: "apd_delete_note",
                     nonce: apdData.nonce,
-                    plugin: $(this).data("plugin"),
+                    plugin: $(this).data("apd-plugin"),
                 },
                 success: function (response) {
-                    $('.apd-button[data-plugin="' + response.data.plugin + '"]').closest('.apd-form').addClass('hidden');
-                    $('.apd-link[data-plugin="' + response.data.plugin + '"]').closest('.column-description').find('.apd-description').hide();
-                    $('.apd-link[data-plugin="' + response.data.plugin + '"]').closest('.column-description').find('.apd-delete-button').hide();
-                    $('.apd-link[data-plugin="' + response.data.plugin + '"]').closest('.column-description').find('.apd-textarea').val('').text('');
-                    $('.apd-link[data-plugin="' + response.data.plugin + '"]').closest('.column-description').find('.apd-link.add').show();
-                    $('.apd-link[data-plugin="' + response.data.plugin + '"]').closest('.column-description').find('.apd-link.edit').hide();
+                    $('.apd-button[data-apd-plugin="' + response.data.plugin + '"]').closest('.apd-form').addClass('hidden');
+                    $('.apd-link[data-apd-plugin="' + response.data.plugin + '"]').closest('.column-description').find('.apd-description').hide();
+                    $('.apd-link[data-apd-plugin="' + response.data.plugin + '"]').closest('.column-description').find('.apd-delete-button').hide();
+                    $('.apd-link[data-apd-plugin="' + response.data.plugin + '"]').closest('.column-description').find('.apd-textarea').val('').text('');
+                    $('.apd-link[data-apd-plugin="' + response.data.plugin + '"]').closest('.column-description').find('.apd-link.add').show();
+                    $('.apd-link[data-apd-plugin="' + response.data.plugin + '"]').closest('.column-description').find('.apd-link.edit').hide();
                 },
                 error: function (response) {
                     console.log("AJAX Error: " + response.data);

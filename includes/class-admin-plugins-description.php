@@ -119,6 +119,11 @@ class Admin_Plugins_Description
 
 
 
+		/**
+		 * The class responsible for migrating notes saved by version 1.x.
+		 */
+		require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-admin-plugins-description-migration.php';
+
 		$this->loader = new Admin_Plugins_Description_Loader();
 	}
 
@@ -151,9 +156,12 @@ class Admin_Plugins_Description
 
 		$plugin_admin = new Admin_Plugins_Description_Admin($this->get_plugin_name(), $this->get_version());
 
+		$plugin_migration = new Admin_Plugins_Description_Migration();
+
+		$this->loader->add_action('load-plugins.php', $plugin_migration, 'migrate');
 		$this->loader->add_action('admin_enqueue_scripts', $plugin_admin, 'enqueue_styles');
 		$this->loader->add_action('admin_enqueue_scripts', $plugin_admin, 'enqueue_scripts');
-		$this->loader->add_filter('after_plugin_row_meta', $plugin_admin, 'add_description_form', 9999, 2);
+		$this->loader->add_filter('after_plugin_row_meta', $plugin_admin, 'add_description_form', 9999);
 		$this->loader->add_filter('plugin_row_meta', $plugin_admin, 'add_description_link', 9999, 2);
 		$this->loader->add_action('wp_ajax_apd_save_note', $plugin_admin, 'handle_ajax_request');
 		$this->loader->add_action('wp_ajax_apd_delete_note', $plugin_admin, 'handle_remove_description');
