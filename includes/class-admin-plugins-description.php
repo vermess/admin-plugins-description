@@ -117,6 +117,11 @@ class Admin_Plugins_Description
 		 */
 		require_once plugin_dir_path(dirname(__FILE__)) . 'admin/class-admin-plugins-description-admin.php';
 
+		/**
+		 * The class responsible for the settings page and the consent to check plugins on WordPress.org.
+		 */
+		require_once plugin_dir_path(dirname(__FILE__)) . 'admin/class-admin-plugins-description-settings.php';
+
 
 
 		/**
@@ -163,6 +168,11 @@ class Admin_Plugins_Description
 
 		$plugin_migration = new Admin_Plugins_Description_Migration();
 
+		$plugin_settings = new Admin_Plugins_Description_Settings(
+			new Admin_Plugins_Description_Directory(),
+			plugin_basename(dirname(dirname(__FILE__)) . '/admin-plugins-description.php')
+		);
+
 		$this->loader->add_action('load-plugins.php', $plugin_migration, 'migrate');
 		$this->loader->add_action('admin_enqueue_scripts', $plugin_admin, 'enqueue_styles');
 		$this->loader->add_action('admin_enqueue_scripts', $plugin_admin, 'enqueue_scripts');
@@ -170,6 +180,17 @@ class Admin_Plugins_Description
 		$this->loader->add_filter('plugin_row_meta', $plugin_admin, 'add_description_link', 9999, 2);
 		$this->loader->add_action('wp_ajax_apd_save_note', $plugin_admin, 'handle_ajax_request');
 		$this->loader->add_action('wp_ajax_apd_delete_note', $plugin_admin, 'handle_remove_description');
+
+		$this->loader->add_action('admin_menu', $plugin_settings, 'add_settings_page');
+		$this->loader->add_action('admin_init', $plugin_settings, 'register_settings');
+		$this->loader->add_filter('option_page_capability_' . Admin_Plugins_Description_Settings::OPTION, $plugin_settings, 'get_settings_capability');
+		$this->loader->add_filter('plugin_action_links_' . plugin_basename(dirname(dirname(__FILE__)) . '/admin-plugins-description.php'), $plugin_settings, 'add_settings_link');
+		$this->loader->add_action('admin_notices', $plugin_settings, 'render_consent_notice');
+		$this->loader->add_action('admin_post_apd_directory_check', $plugin_settings, 'handle_consent');
+		$this->loader->add_action('admin_post_apd_check_now', $plugin_settings, 'handle_check_now');
+		$this->loader->add_action('wp_ajax_apd_refresh_status', $plugin_settings, 'handle_ajax_refresh');
+		// After enqueue_scripts, which registers the script.
+		$this->loader->add_action('admin_enqueue_scripts', $plugin_settings, 'localize_script', 20);
 	}
 
 	/**

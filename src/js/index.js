@@ -14,6 +14,11 @@ import '../scss/index.scss';
     }
 
     $(function () {
+        // Check the plugins on WordPress.org in the background. Saved data is shown on the next page load.
+        if (window.apdStatus && apdStatus.refresh) {
+            $.post(apdData.ajaxurl, { action: 'apd_refresh_status', nonce: apdStatus.nonce });
+        }
+
         $('.apd-link').each(function () {
             if ($(this).closest('.column-description').find('.apd-description').text().length > 0) {
                 $(this).closest('.column-description').find('.apd-link.edit').show();
