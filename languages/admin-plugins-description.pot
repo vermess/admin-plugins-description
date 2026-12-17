@@ -2,21 +2,21 @@
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: Admin Plugins Description 1.1.0\n"
+"Project-Id-Version: PluginGuard – Plugin Notes & Status 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/admin-plugins-description\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-15T22:15:35+00:00\n"
+"POT-Creation-Date: 2026-12-17T22:26:23+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: admin-plugins-description\n"
 
 #. Plugin Name of the plugin
 #: admin-plugins-description.php
-msgid "Admin Plugins Description"
+msgid "PluginGuard – Plugin Notes & Status"
 msgstr ""
 
 #. Plugin URI of the plugin
@@ -26,7 +26,7 @@ msgstr ""
 
 #. Description of the plugin
 #: admin-plugins-description.php
-msgid "Add custom descriptions to plugins in your admin panel on the plugins page and have more control over your installed plugins."
+msgid "Notes for your plugins and their status on WordPress.org: closed, not updated for years or not in the directory."
 msgstr ""
 
 #. Author of the plugin
@@ -40,48 +40,236 @@ msgid "https://michalrobak.pl/"
 msgstr ""
 
 #: admin/class-admin-plugins-description-admin.php:128
+#: svn-local/tags/1.1.0/admin/class-admin-plugins-description-admin.php:128
+#: svn-local/trunk/admin/class-admin-plugins-description-admin.php:128
 msgid "Something went wrong. Reload the page and try again."
 msgstr ""
 
 #: admin/class-admin-plugins-description-admin.php:137
+#: svn-local/tags/1.0.0/admin/class-admin-plugins-description-admin.php:110
+#: svn-local/tags/1.1.0/admin/class-admin-plugins-description-admin.php:137
+#: svn-local/trunk/admin/class-admin-plugins-description-admin.php:137
 msgid "Add custom description..."
 msgstr ""
 
 #: admin/class-admin-plugins-description-admin.php:141
+#: svn-local/tags/1.0.0/admin/class-admin-plugins-description-admin.php:112
+#: svn-local/tags/1.1.0/admin/class-admin-plugins-description-admin.php:141
+#: svn-local/trunk/admin/class-admin-plugins-description-admin.php:141
 msgid "Save plugin description"
 msgstr ""
 
 #: admin/class-admin-plugins-description-admin.php:142
+#: svn-local/tags/1.1.0/admin/class-admin-plugins-description-admin.php:142
+#: svn-local/trunk/admin/class-admin-plugins-description-admin.php:142
 msgid "Cancel"
 msgstr ""
 
 #: admin/class-admin-plugins-description-admin.php:144
+#: svn-local/tags/1.0.0/admin/class-admin-plugins-description-admin.php:113
+#: svn-local/tags/1.1.0/admin/class-admin-plugins-description-admin.php:144
+#: svn-local/trunk/admin/class-admin-plugins-description-admin.php:144
 msgid "Delete description"
 msgstr ""
 
 #: admin/class-admin-plugins-description-admin.php:152
+#: svn-local/tags/1.0.0/admin/class-admin-plugins-description-admin.php:124
+#: svn-local/tags/1.1.0/admin/class-admin-plugins-description-admin.php:152
+#: svn-local/trunk/admin/class-admin-plugins-description-admin.php:152
 msgid "Add description"
 msgstr ""
 
 #: admin/class-admin-plugins-description-admin.php:153
+#: svn-local/tags/1.0.0/admin/class-admin-plugins-description-admin.php:125
+#: svn-local/tags/1.1.0/admin/class-admin-plugins-description-admin.php:153
+#: svn-local/trunk/admin/class-admin-plugins-description-admin.php:153
 msgid "Edit description"
 msgstr ""
 
 #: admin/class-admin-plugins-description-admin.php:163
 #: admin/class-admin-plugins-description-admin.php:197
+#: svn-local/tags/1.1.0/admin/class-admin-plugins-description-admin.php:163
+#: svn-local/tags/1.1.0/admin/class-admin-plugins-description-admin.php:197
+#: svn-local/trunk/admin/class-admin-plugins-description-admin.php:163
+#: svn-local/trunk/admin/class-admin-plugins-description-admin.php:197
 msgid "You are not allowed to manage plugin descriptions"
 msgstr ""
 
 #: admin/class-admin-plugins-description-admin.php:172
 #: admin/class-admin-plugins-description-admin.php:181
+#: svn-local/tags/1.0.0/admin/class-admin-plugins-description-admin.php:140
+#: svn-local/tags/1.0.0/admin/class-admin-plugins-description-admin.php:149
+#: svn-local/tags/1.1.0/admin/class-admin-plugins-description-admin.php:172
+#: svn-local/tags/1.1.0/admin/class-admin-plugins-description-admin.php:181
+#: svn-local/trunk/admin/class-admin-plugins-description-admin.php:172
+#: svn-local/trunk/admin/class-admin-plugins-description-admin.php:181
 msgid "Description cannot be empty"
 msgstr ""
 
 #: admin/class-admin-plugins-description-admin.php:177
 #: admin/class-admin-plugins-description-admin.php:208
+#: svn-local/tags/1.0.0/admin/class-admin-plugins-description-admin.php:145
+#: svn-local/tags/1.0.0/admin/class-admin-plugins-description-admin.php:172
+#: svn-local/tags/1.1.0/admin/class-admin-plugins-description-admin.php:177
+#: svn-local/tags/1.1.0/admin/class-admin-plugins-description-admin.php:208
+#: svn-local/trunk/admin/class-admin-plugins-description-admin.php:177
+#: svn-local/trunk/admin/class-admin-plugins-description-admin.php:208
 msgid "Plugin identifier is missing"
 msgstr ""
 
 #: admin/class-admin-plugins-description-admin.php:202
+#: svn-local/tags/1.0.0/admin/class-admin-plugins-description-admin.php:166
+#: svn-local/tags/1.1.0/admin/class-admin-plugins-description-admin.php:202
+#: svn-local/trunk/admin/class-admin-plugins-description-admin.php:202
 msgid "There is no descriptions"
+msgstr ""
+
+#: admin/class-admin-plugins-description-settings.php:168
+msgid "Settings"
+msgstr ""
+
+#: admin/class-admin-plugins-description-settings.php:186
+msgid "Show next to each plugin whether it is still available on WordPress.org, when it was last updated and whether it has been closed."
+msgstr ""
+
+#: admin/class-admin-plugins-description-settings.php:187
+msgid "This sends the list of installed plugins to WordPress.org once a day."
+msgstr ""
+
+#: admin/class-admin-plugins-description-settings.php:188
+msgid "Details"
+msgstr ""
+
+#: admin/class-admin-plugins-description-settings.php:194
+msgid "Enable"
+msgstr ""
+
+#: admin/class-admin-plugins-description-settings.php:195
+msgid "Not now"
+msgstr ""
+
+#: admin/class-admin-plugins-description-settings.php:211
+#: admin/class-admin-plugins-description-settings.php:233
+msgid "You are not allowed to change these settings."
+msgstr ""
+
+#: admin/class-admin-plugins-description-settings.php:257
+msgid "The plugins have been checked."
+msgstr ""
+
+#: admin/class-admin-plugins-description-settings.php:259
+msgid "WordPress.org could not be reached. Try again later."
+msgstr ""
+
+#: admin/class-admin-plugins-description-settings.php:264
+msgid "WordPress.org plugin directory"
+msgstr ""
+
+#: admin/class-admin-plugins-description-settings.php:267
+msgid "Plugin status"
+msgstr ""
+
+#: admin/class-admin-plugins-description-settings.php:271
+msgid "Show the WordPress.org status next to each plugin"
+msgstr ""
+
+#: admin/class-admin-plugins-description-settings.php:274
+msgid "Shows whether a plugin is still available on WordPress.org, when it was last updated and whether it has been closed."
+msgstr ""
+
+#: admin/class-admin-plugins-description-settings.php:277
+msgid "Once a day, when the plugins page is opened, the folder names of installed plugins are sent to WordPress.org. Notes, versions and personal data are not sent."
+msgstr ""
+
+#: admin/class-admin-plugins-description-settings.php:278
+msgid "WordPress.org privacy policy"
+msgstr ""
+
+#: admin/class-admin-plugins-description-settings.php:284
+msgid "Data"
+msgstr ""
+
+#: admin/class-admin-plugins-description-settings.php:287
+msgid "Deleting the plugin"
+msgstr ""
+
+#: admin/class-admin-plugins-description-settings.php:291
+msgid "Keep notes and settings when the plugin is deleted"
+msgstr ""
+
+#: admin/class-admin-plugins-description-settings.php:294
+msgid "By default everything is removed from the database. Turn this on if you plan to install the plugin again."
+msgstr ""
+
+#: admin/class-admin-plugins-description-settings.php:303
+msgid "Last check"
+msgstr ""
+
+#: admin/class-admin-plugins-description-settings.php:309
+msgid "Not checked yet."
+msgstr ""
+
+#: admin/class-admin-plugins-description-settings.php:316
+msgid "Check now"
+msgstr ""
+
+#. translators: %s: Month and year, e.g. July 2015.
+#: admin/class-admin-plugins-description-status.php:136
+#, php-format
+msgid "Not updated for over 2 years. Last update: %s"
+msgstr ""
+
+#: admin/class-admin-plugins-description-status.php:137
+msgctxt "last update date format"
+msgid "F Y"
+msgstr ""
+
+#: admin/class-admin-plugins-description-status.php:152
+msgid "Not on WordPress.org"
+msgstr ""
+
+#. translators: %s: Time since the last update, e.g. 3 months.
+#: admin/class-admin-plugins-description-status.php:171
+#, php-format
+msgid "Updated %s ago"
+msgstr ""
+
+#. translators: %s: WordPress version.
+#: admin/class-admin-plugins-description-status.php:179
+#, php-format
+msgid "Tested up to WordPress %s"
+msgstr ""
+
+#: admin/class-admin-plugins-description-status.php:203
+msgid "security issue"
+msgstr ""
+
+#: admin/class-admin-plugins-description-status.php:204
+msgid "author request"
+msgstr ""
+
+#: admin/class-admin-plugins-description-status.php:205
+msgid "guideline violation"
+msgstr ""
+
+#. translators: 1: Date, 2: Reason, e.g. security issue.
+#: admin/class-admin-plugins-description-status.php:212
+#, php-format
+msgid "Closed on WordPress.org on %1$s. Reason: %2$s"
+msgstr ""
+
+#. translators: %s: Date.
+#: admin/class-admin-plugins-description-status.php:217
+#, php-format
+msgid "Closed on WordPress.org on %s"
+msgstr ""
+
+#. translators: %s: Reason, e.g. security issue.
+#: admin/class-admin-plugins-description-status.php:222
+#, php-format
+msgid "Closed on WordPress.org. Reason: %s"
+msgstr ""
+
+#: admin/class-admin-plugins-description-status.php:225
+msgid "Closed on WordPress.org"
 msgstr ""

@@ -104,8 +104,9 @@ class Admin_Plugins_Description_Settings {
 	 */
 	public function add_settings_page() {
 		add_options_page(
-			__( 'Admin Plugins Description', 'admin-plugins-description' ),
-			__( 'Admin Plugins Description', 'admin-plugins-description' ),
+			// The product name is not translated.
+			'PluginGuard',
+			'PluginGuard',
 			self::CAPABILITY,
 			self::PAGE,
 			array( $this, 'render_settings_page' )
@@ -181,7 +182,7 @@ class Admin_Plugins_Description_Settings {
 		?>
 		<div class="notice notice-info apd-consent">
 			<p>
-				<strong><?php esc_html_e( 'Admin Plugins Description', 'admin-plugins-description' ); ?>:</strong>
+				<strong>PluginGuard:</strong>
 				<?php esc_html_e( 'Show next to each plugin whether it is still available on WordPress.org, when it was last updated and whether it has been closed.', 'admin-plugins-description' ); ?>
 				<?php esc_html_e( 'This sends the list of installed plugins to WordPress.org once a day.', 'admin-plugins-description' ); ?>
 				<a href="<?php echo esc_url( $this->get_settings_url() ); ?>"><?php esc_html_e( 'Details', 'admin-plugins-description' ); ?></a>
@@ -250,7 +251,7 @@ class Admin_Plugins_Description_Settings {
 		$checked = isset( $_GET['apd-checked'] ) ? sanitize_key( wp_unslash( $_GET['apd-checked'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		?>
 		<div class="wrap">
-			<h1><?php esc_html_e( 'Admin Plugins Description', 'admin-plugins-description' ); ?></h1>
+			<h1>PluginGuard</h1>
 
 			<?php if ( '1' === $checked ) : ?>
 				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'The plugins have been checked.', 'admin-plugins-description' ); ?></p></div>

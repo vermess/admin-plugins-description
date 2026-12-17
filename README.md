@@ -1,5 +1,8 @@
-# Admin Plugins Description
-Add custom descriptions to plugins in your admin panel on the plugins page and have more control over your installed plugins.
+# PluginGuard – Plugin Notes & Status
+
+Formerly Admin Plugins Description. The slug and the text domain stay `admin-plugins-description`.
+
+Notes for your plugins and their status on WordPress.org: closed, not updated for years or not in the directory.
 
 ## Development
 

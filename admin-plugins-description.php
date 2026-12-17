@@ -13,10 +13,12 @@
  * @package           Admin_Plugins_Description
  *
  * @wordpress-plugin
- * Plugin Name:       Admin Plugins Description
+ * Plugin Name:       PluginGuard – Plugin Notes & Status
  * Plugin URI:        https://michalrobak.pl/admin-plugins-description
- * Description:       Add custom descriptions to plugins in your admin panel on the plugins page and have more control over your installed plugins.
+ * Description:       Notes for your plugins and their status on WordPress.org: closed, not updated for years or not in the directory.
  * Version:           1.1.0
+ * Requires at least: 6.5
+ * Requires PHP:      7.2
  * Author:            Michał Robak
  * Author URI:        https://michalrobak.pl/
  * License:           GPL-2.0+
