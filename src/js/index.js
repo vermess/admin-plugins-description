@@ -14,9 +14,21 @@ import '../scss/index.scss';
     }
 
     $(function () {
-        // Check the plugins on WordPress.org in the background. Saved data is shown on the next page load.
+        // Check the plugins on WordPress.org in the background and show the new statuses.
+        // If the check fails, the saved ones stay.
         if (window.apdStatus && apdStatus.refresh) {
-            $.post(apdData.ajaxurl, { action: 'apd_refresh_status', nonce: apdStatus.nonce });
+            $.post(apdData.ajaxurl, { action: 'apd_refresh_status', nonce: apdStatus.nonce }, function (response) {
+                if (!response || !response.success) {
+                    return;
+                }
+                $('.apd-status').each(function () {
+                    const plugin = $(this).attr('data-apd-plugin');
+                    if (Object.prototype.hasOwnProperty.call(response.data.plugins, plugin)) {
+                        // The server sends escaped HTML.
+                        $(this).html(response.data.plugins[plugin]);
+                    }
+                });
+            });
         }
 
         $('.apd-link').each(function () {

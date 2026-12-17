@@ -234,50 +234,6 @@ class Admin_Plugins_Description_Settings {
 	}
 
 	/**
-	 * Check the plugins in the background when the plugins page is opened.
-	 *
-	 * @since    2.0.0
-	 */
-	public function handle_ajax_refresh() {
-		check_ajax_referer( 'apd_refresh_status', 'nonce' );
-
-		if ( ! current_user_can( self::CAPABILITY ) ) {
-			wp_send_json_error( null, 403 );
-		}
-
-		if ( ! $this->is_directory_check_enabled() ) {
-			wp_send_json_error();
-		}
-
-		if ( $this->directory->needs_refresh() && ! $this->directory->refresh() ) {
-			wp_send_json_error();
-		}
-
-		wp_send_json_success( $this->directory->get_results() );
-	}
-
-	/**
-	 * Tell the script on the plugins page whether to check the plugins.
-	 *
-	 * @since    2.0.0
-	 * @param    string    $hook_suffix    The current admin page.
-	 */
-	public function localize_script( $hook_suffix ) {
-		if ( 'plugins.php' !== $hook_suffix ) {
-			return;
-		}
-
-		wp_localize_script(
-			'admin-plugins-description-scripts',
-			'apdStatus',
-			array(
-				'refresh' => $this->is_directory_check_enabled() && $this->directory->needs_refresh(),
-				'nonce'   => wp_create_nonce( 'apd_refresh_status' ),
-			)
-		);
-	}
-
-	/**
 	 * Show the settings page.
 	 *
 	 * @since    2.0.0

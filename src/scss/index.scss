@@ -50,3 +50,63 @@
 .apd-delete-button:hover {
   color: #d63638;
 }
+
+.apd-status {
+  margin: 4px 0;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.apd-status-info {
+  color: #646970;
+}
+
+a.apd-status-info:hover {
+  color: #2271b1;
+}
+
+// Text explains the status, the colour only helps to notice it.
+.apd-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px 2px 6px;
+  border-left: 4px solid #dba617;
+  background: #fcf9e8;
+  color: #1d2327;
+  text-decoration: none;
+
+  &:hover,
+  &:focus {
+    color: #1d2327;
+    text-decoration: underline;
+  }
+
+  .dashicons {
+    flex: none;
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    color: #996800;
+  }
+}
+
+.apd-status-badge--closed {
+  border-left-color: #e26f56;
+  background: #fcf0ed;
+
+  .dashicons {
+    color: #b32d2e;
+  }
+}
+
+.apd-status-badge--closed-security {
+  border-left-color: #d63638;
+  background: #fcf0f1;
+
+  .dashicons {
+    color: #d63638;
+  }
+}

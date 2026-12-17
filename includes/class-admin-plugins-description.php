@@ -122,6 +122,11 @@ class Admin_Plugins_Description
 		 */
 		require_once plugin_dir_path(dirname(__FILE__)) . 'admin/class-admin-plugins-description-settings.php';
 
+		/**
+		 * The class responsible for showing the WordPress.org directory status on the plugins page.
+		 */
+		require_once plugin_dir_path(dirname(__FILE__)) . 'admin/class-admin-plugins-description-status.php';
+
 
 
 		/**
@@ -168,10 +173,14 @@ class Admin_Plugins_Description
 
 		$plugin_migration = new Admin_Plugins_Description_Migration();
 
+		$plugin_directory = new Admin_Plugins_Description_Directory();
+
 		$plugin_settings = new Admin_Plugins_Description_Settings(
-			new Admin_Plugins_Description_Directory(),
+			$plugin_directory,
 			plugin_basename(dirname(dirname(__FILE__)) . '/admin-plugins-description.php')
 		);
+
+		$plugin_status = new Admin_Plugins_Description_Status($plugin_directory, $plugin_settings);
 
 		$this->loader->add_action('load-plugins.php', $plugin_migration, 'migrate');
 		$this->loader->add_action('admin_enqueue_scripts', $plugin_admin, 'enqueue_styles');
@@ -188,9 +197,11 @@ class Admin_Plugins_Description
 		$this->loader->add_action('admin_notices', $plugin_settings, 'render_consent_notice');
 		$this->loader->add_action('admin_post_apd_directory_check', $plugin_settings, 'handle_consent');
 		$this->loader->add_action('admin_post_apd_check_now', $plugin_settings, 'handle_check_now');
-		$this->loader->add_action('wp_ajax_apd_refresh_status', $plugin_settings, 'handle_ajax_refresh');
+		$this->loader->add_action('wp_ajax_apd_refresh_status', $plugin_status, 'handle_ajax_refresh');
 		// After enqueue_scripts, which registers the script.
-		$this->loader->add_action('admin_enqueue_scripts', $plugin_settings, 'localize_script', 20);
+		$this->loader->add_action('admin_enqueue_scripts', $plugin_status, 'localize_script', 20);
+		// Before the note, which is added with priority 9999.
+		$this->loader->add_action('after_plugin_row_meta', $plugin_status, 'render_row', 9990);
 	}
 
 	/**
