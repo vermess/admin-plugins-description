@@ -72,6 +72,7 @@ class Admin_Plugins_Description_Settings {
 	 * @since    2.0.0
 	 * @return   array    {
 	 *     @type string $directory_check One of ON, OFF or empty if not decided yet.
+	 *     @type bool   $keep_notes      Whether uninstall.php keeps the notes and settings.
 	 * }
 	 */
 	public function get_settings() {
@@ -79,7 +80,10 @@ class Admin_Plugins_Description_Settings {
 
 		return wp_parse_args(
 			is_array( $settings ) ? $settings : array(),
-			array( 'directory_check' => '' )
+			array(
+				'directory_check' => '',
+				'keep_notes'      => false,
+			)
 		);
 	}
 
@@ -147,6 +151,7 @@ class Admin_Plugins_Description_Settings {
 
 		// An unchecked checkbox is not sent at all.
 		$settings['directory_check'] = is_array( $input ) && ! empty( $input['directory_check'] ) ? self::ON : self::OFF;
+		$settings['keep_notes']      = is_array( $input ) && ! empty( $input['keep_notes'] );
 
 		return $settings;
 	}
@@ -270,6 +275,22 @@ class Admin_Plugins_Description_Settings {
 							<p class="description">
 								<?php esc_html_e( 'Once a day, when the plugins page is opened, the folder names of installed plugins are sent to WordPress.org. Notes, versions and personal data are not sent.', 'admin-plugins-description' ); ?>
 								<a href="https://wordpress.org/about/privacy/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'WordPress.org privacy policy', 'admin-plugins-description' ); ?></a>
+							</p>
+						</td>
+					</tr>
+				</table>
+
+				<h2><?php esc_html_e( 'Data', 'admin-plugins-description' ); ?></h2>
+				<table class="form-table" role="presentation">
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Deleting the plugin', 'admin-plugins-description' ); ?></th>
+						<td>
+							<label>
+								<input type="checkbox" name="<?php echo esc_attr( self::OPTION ); ?>[keep_notes]" value="1" <?php checked( $this->get_settings()['keep_notes'] ); ?>>
+								<?php esc_html_e( 'Keep notes and settings when the plugin is deleted', 'admin-plugins-description' ); ?>
+							</label>
+							<p class="description">
+								<?php esc_html_e( 'By default everything is removed from the database. Turn this on if you plan to install the plugin again.', 'admin-plugins-description' ); ?>
 							</p>
 						</td>
 					</tr>
