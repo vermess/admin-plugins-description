@@ -4,6 +4,7 @@
 # Repository and configuration
 /.git
 /.github
+/.wordpress-org
 /.gitignore
 /.gitattributes
 /.distignore
