@@ -195,6 +195,9 @@ class Admin_Plugins_Description
 		$this->loader->add_filter('option_page_capability_' . Admin_Plugins_Description_Settings::OPTION, $plugin_settings, 'get_settings_capability');
 		$this->loader->add_filter('plugin_action_links_' . plugin_basename(dirname(dirname(__FILE__)) . '/admin-plugins-description.php'), $plugin_settings, 'add_settings_link');
 		$this->loader->add_action('admin_notices', $plugin_settings, 'render_consent_notice');
+		// In a multisite network the plugins page is in the network admin.
+		$this->loader->add_action('network_admin_notices', $plugin_settings, 'render_consent_notice');
+		$this->loader->add_filter('network_admin_plugin_action_links_' . plugin_basename(dirname(dirname(__FILE__)) . '/admin-plugins-description.php'), $plugin_settings, 'add_settings_link');
 		$this->loader->add_action('admin_post_apd_directory_check', $plugin_settings, 'handle_consent');
 		$this->loader->add_action('admin_post_apd_check_now', $plugin_settings, 'handle_check_now');
 		$this->loader->add_action('wp_ajax_apd_refresh_status', $plugin_status, 'handle_ajax_refresh');

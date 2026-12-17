@@ -217,7 +217,8 @@ class Admin_Plugins_Description_Settings {
 		$settings['directory_check'] = self::ON === $choice ? self::ON : self::OFF;
 		update_option( self::OPTION, $settings, false );
 
-		wp_safe_redirect( admin_url( 'plugins.php' ) );
+		// Back to the plugins page the notice was shown on, also in the network admin.
+		wp_safe_redirect( wp_get_referer() ? wp_get_referer() : admin_url( 'plugins.php' ) );
 		exit;
 	}
 
