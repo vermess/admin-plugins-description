@@ -124,6 +124,11 @@ class Admin_Plugins_Description
 		 */
 		require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-admin-plugins-description-migration.php';
 
+		/**
+		 * The class responsible for checking plugins in the WordPress.org directory.
+		 */
+		require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-admin-plugins-description-directory.php';
+
 		$this->loader = new Admin_Plugins_Description_Loader();
 	}
 
