@@ -10,7 +10,8 @@
     "wpbuild": "wp-scripts build --config webpack.config.js",
     "sync": "browser-sync start -p 'localhost' --files '**/*.php' 'build/*.js' 'build/*.css'",
     "i18n": "bin/i18n.sh",
-    "release": "bin/build.sh"
+    "release": "bin/build.sh",
+    "svn": "bin/svn.sh"
   },
   "author": "Michał Robak",
   "license": "GPL-2.0-or-later",

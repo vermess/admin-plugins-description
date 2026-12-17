@@ -40,6 +40,14 @@ PKG_VERSION="$(node -p "require('./package.json').version")"
 [ -n "$VERSION" ] || die "Missing 'Version:' in $MAIN_FILE"
 [ "$VERSION" = "$STABLE_TAG" ] || die "Version ($VERSION) ≠ Stable tag ($STABLE_TAG) in $(basename "$README_FILE")"
 [ "$VERSION" = "$PKG_VERSION" ] || die "Version ($VERSION) ≠ package.json ($PKG_VERSION)"
+# The version constant, e.g. MY_PLUGIN_VERSION for the my-plugin slug
+VERSION_CONST="$(tr 'a-z-' 'A-Z_' <<< "$PLUGIN_SLUG")_VERSION"
+CONST_VERSION="$(sed -nE "s/^[[:space:]]*define\([[:space:]]*['\"]$VERSION_CONST['\"][[:space:]]*,[[:space:]]*['\"]([^'\"]+)['\"].*/\1/p" "$MAIN_FILE")"
+if [ -z "$CONST_VERSION" ]; then
+  echo "⚠ $VERSION_CONST not found in $(basename "$MAIN_FILE"), not checked"
+elif [ "$VERSION" != "$CONST_VERSION" ]; then
+  die "Version ($VERSION) ≠ $VERSION_CONST ($CONST_VERSION)"
+fi
 step "Version $VERSION"
 
 # 3. Build JS/CSS from a clean dependency install
