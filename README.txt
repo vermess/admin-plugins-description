@@ -86,6 +86,9 @@ The service is provided by WordPress.org: [privacy policy](https://wordpress.org
 * New name: PluginGuard – Plugin Notes & Status (formerly Admin Plugins Description). Your notes stay.
 * New: WordPress.org status next to each plugin: last update, not updated for over 2 years, closed with the date and the reason, not on WordPress.org. Off until an administrator enables it.
 * New: notes and warnings on the Dashboard → Updates screen.
+* Change: notes stand out on the plugins page and are edited in place. "Edit" and "Delete" are right below the note, and everything works with the keyboard (Ctrl+Enter saves, Esc cancels).
+* Change: deleting a note and discarding unsaved changes ask for confirmation in a dialog.
+* Fix: new texts are translated with the translations shipped with the plugin until the language pack from translate.wordpress.org has them.
 * New: settings page in Settings → PluginGuard.
 * New: option to keep notes and settings when the plugin is deleted.
 * Change: requires WordPress 6.5. On older versions notes were not shown.

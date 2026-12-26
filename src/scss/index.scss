@@ -1,22 +1,81 @@
 /**
- * All of the CSS for your admin-specific functionality should be
- * included in this file.
+ * Styles for the plugins page and the Dashboard → Updates screen.
  */
 
-.apd-form.hidden {
-  display: none;
+// The note: the administrator's own text, so it stands out from the plugin
+// description, but in calm blue, below the red and yellow warnings.
+.apd-note {
+  position: relative;
+  margin: 8px 0 4px;
+  padding: 6px 10px 6px 34px;
+  border-left: 4px solid #72aee6;
+  background: #f0f6fc;
+  color: #1d2327;
+
+  &::before {
+    content: "\f119";
+    position: absolute;
+    top: 6px;
+    left: 9px;
+    font: normal 18px/1 dashicons;
+    color: #2271b1;
+  }
+
+  &.hidden {
+    display: none;
+  }
 }
 
-.apd-link {
-  color: #000;
-  cursor: pointer;
-  display: none;
+.apd-description {
+  // Keep the line breaks of a multi-line note.
+  white-space: pre-line;
 }
-.apd-link .dashicons {
-  font-size: 14px;
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
+
+.apd-note-edit {
+  display: inline-block;
+  margin-top: 2px;
+}
+
+// "Edit | Delete" below the note, like the row actions of WordPress.
+.apd-note-actions {
+  margin-top: 2px;
+
+  .apd-separator {
+    color: #a7aaad;
+  }
+}
+
+// "Add note" / "Edit note": a link-coloured button among the plugin meta links.
+.apd-link {
+  // Inline, so it sits on the same line as the other meta links.
+  display: inline;
+  vertical-align: baseline;
+  text-decoration: none;
+
+  &.hidden {
+    display: none;
+  }
+
+  &:hover,
+  &:focus {
+    text-decoration: underline;
+  }
+
+  .dashicons {
+    margin-right: 2px;
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+    vertical-align: -2px;
+  }
+}
+
+.apd-form {
+  margin: 8px 0 4px;
+
+  &.hidden {
+    display: none;
+  }
 }
 
 .apd-textarea {
@@ -24,31 +83,33 @@
   min-height: 100px;
 }
 
-.apd-description {
-  color: #000;
-  white-space: pre-line;
-}
-
 .apd-error {
   color: #d63638;
+
+  &:empty {
+    display: none;
+  }
 }
 
 .apd-buttons-container {
   display: flex;
-  justify-content: space-between;
-}
-
-.apd-delete-button {
-  display: flex;
   align-items: center;
-  height: 30px;
-  color: #d63638;
-  cursor: pointer;
-  transition: 1s;
+  gap: 4px;
+  margin-top: 6px;
+
+  .spinner {
+    float: none;
+    margin: 0 0 0 4px;
+  }
 }
 
-.apd-delete-button:hover {
-  color: #d63638;
+.wp-core-ui .apd-delete-button {
+  color: #b32d2e;
+
+  &:hover,
+  &:focus {
+    color: #8a2424;
+  }
 }
 
 .apd-status {
@@ -121,6 +182,10 @@ a.apd-status-info:hover {
     margin: 0 0 6px;
   }
 
+  .apd-note {
+    margin: 0;
+  }
+
   // The updates table styles .plugin-title .dashicons as a large plugin icon.
   .apd-status-badge {
     .dashicons {
@@ -150,14 +215,65 @@ a.apd-status-info:hover {
   }
 }
 
-.apd-update-note {
-  padding: 6px 10px;
+// Confirmation dialog, in the style of the WordPress admin.
+.apd-dialog {
+  box-sizing: border-box;
+  width: calc(100% - 32px);
+  max-width: 480px;
+  padding: 24px;
+  border: 0;
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  color: #1d2327;
+
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.35);
+  }
+}
+
+.apd-dialog-title {
+  margin: 0 0 12px;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.apd-dialog-text {
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+
+// The note that is about to be deleted.
+.apd-dialog-preview {
+  max-height: 160px;
+  overflow: auto;
+  margin: 0 0 16px;
+  padding: 8px 12px;
   border-left: 4px solid #72aee6;
   background: #f0f6fc;
+  white-space: pre-line;
+}
 
-  .apd-description {
-    // Keep the line breaks of a multi-line note.
-    display: block;
-    margin: 2px 0;
+.apd-dialog-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+// The confirm button does something that cannot be undone, so it is red.
+.wp-core-ui .apd-dialog .apd-dialog-confirm {
+  border-color: #d63638;
+  background: #d63638;
+  color: #fff;
+
+  &:hover,
+  &:focus {
+    border-color: #b32d2e;
+    background: #b32d2e;
+    color: #fff;
+  }
+
+  &:focus {
+    box-shadow: 0 0 0 1px #fff, 0 0 0 3px #d63638;
   }
 }

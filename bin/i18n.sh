@@ -30,7 +30,7 @@ echo "▶ Generating $TEXT_DOMAIN.pot"
 mkdir -p "$LANG_DIR"
 "${WP[@]}" i18n make-pot "$ROOT_DIR" "$POT_FILE" \
   --domain="$TEXT_DOMAIN" \
-  --exclude="node_modules,vendor,dist,src,languages" \
+  --exclude="node_modules,vendor,dist,src,languages,svn-local,docs" \
   --skip-audit
 
 # Locales: existing PO files + locales passed as arguments

@@ -120,7 +120,7 @@ class Admin_Plugins_Description_Admin
 		wp_enqueue_script(
 			$this->plugin_name . '-scripts',
 			plugins_url('../assets/apd.js', __FILE__),
-			array_merge($asset_file['dependencies'], array('jquery')),
+			array_merge($asset_file['dependencies'], array('jquery', 'wp-a11y')),
 			$asset_file['version'],
 			true
 		);
@@ -128,33 +128,130 @@ class Admin_Plugins_Description_Admin
 			'ajaxurl' => admin_url('admin-ajax.php'),
 			'nonce'   => wp_create_nonce('apd-nonce'),
 			'error'   => __('Something went wrong. Reload the page and try again.', 'admin-plugins-description'),
+			'empty'   => __('The note cannot be empty.', 'admin-plugins-description'),
+			'dialog'  => array(
+				'delete'  => array(
+					'title'   => __('Delete this note?', 'admin-plugins-description'),
+					/* translators: %s: Plugin name. */
+					'text'    => __('The note for %s will be deleted. This cannot be undone.', 'admin-plugins-description'),
+					'confirm' => __('Delete note', 'admin-plugins-description'),
+					'cancel'  => __('Cancel', 'admin-plugins-description'),
+				),
+				'discard' => array(
+					'title'   => __('Discard your changes?', 'admin-plugins-description'),
+					/* translators: %s: Plugin name. */
+					'text'    => __('Your changes to the note for %s have not been saved.', 'admin-plugins-description'),
+					'confirm' => __('Discard changes', 'admin-plugins-description'),
+					'cancel'  => __('Keep editing', 'admin-plugins-description'),
+				),
+			),
+			'saved'   => __('Note saved.', 'admin-plugins-description'),
+			'deleted' => __('Note deleted.', 'admin-plugins-description'),
 		));
 	}
 
-	public function add_description_form($plugin_file)
+	/**
+	 * Show the note, its actions and the form to edit it below the plugin description.
+	 *
+	 * While the note is edited, the form takes its place.
+	 *
+	 * @since    1.0.0
+	 * @param    string    $plugin_file    The plugin file.
+	 * @param    array     $plugin_data    The plugin data.
+	 */
+	public function add_description_form($plugin_file, $plugin_data = array())
 	{
-		$description = $this->get_plugin_description($plugin_file);
-		echo '<div class="apd-description">' . esc_html($description) . '</div>';
-		echo '<div class="apd-form hidden">';
-		echo '<textarea type="textarea" class="apd-textarea" placeholder="' . esc_attr__('Add custom description...', 'admin-plugins-description') . '">' . esc_textarea($description) . '</textarea>';
-		echo '<div class="apd-error" role="alert"></div>';
+		$note = $this->get_plugin_description($plugin_file);
+		$id   = $this->get_form_id($plugin_file);
+		$name = isset($plugin_data['Name']) ? $plugin_data['Name'] : $plugin_file;
+
+		echo '<div class="apd-note' . ('' === $note ? ' hidden' : '') . '">';
+		echo '<span class="screen-reader-text">' . esc_html__('Note:', 'admin-plugins-description') . ' </span>';
+		echo '<div class="apd-description">' . esc_html($note) . '</div>';
+		/* translators: %s: Plugin name. */
+		$edit_label = sprintf(__('Edit note for %s', 'admin-plugins-description'), $name);
+		/* translators: %s: Plugin name. */
+		$delete_label = sprintf(__('Delete note for %s', 'admin-plugins-description'), $name);
+
+		echo '<div class="apd-note-actions">';
+		echo '<button type="button" class="button-link apd-link edit" aria-expanded="false" aria-controls="' . esc_attr($id) . '" aria-label="' . esc_attr($edit_label) . '">';
+		echo esc_html_x('Edit', 'note action', 'admin-plugins-description');
+		echo '</button>';
+		echo ' <span class="apd-separator" aria-hidden="true">|</span> ';
+		echo '<button type="button" class="button-link apd-delete-button" aria-label="' . esc_attr($delete_label) . '">';
+		echo esc_html_x('Delete', 'note action', 'admin-plugins-description');
+		echo '</button>';
+		echo '</div>';
+		echo '</div>';
+
+		echo '<div class="apd-form hidden" id="' . esc_attr($id) . '">';
+		echo '<label class="screen-reader-text" for="' . esc_attr($id) . '-text">';
+		/* translators: %s: Plugin name. */
+		echo esc_html(sprintf(__('Note for %s', 'admin-plugins-description'), $name));
+		echo '</label>';
+		echo '<textarea id="' . esc_attr($id) . '-text" class="apd-textarea" placeholder="' . esc_attr__('What is this plugin for? Who asked for it? Anything to check before updating?', 'admin-plugins-description') . '">' . esc_textarea($note) . '</textarea>';
 		echo '<div class="apd-buttons-container">';
-		echo '<div>';
-		echo '<button data-apd-plugin="' . esc_attr($plugin_file) . '" type="button" class="apd-button button button-primary">' . esc_html__('Save plugin description', 'admin-plugins-description') . '</button> ';
+		echo '<button data-apd-plugin="' . esc_attr($plugin_file) . '" type="button" class="apd-button button button-primary">' . esc_html__('Save note', 'admin-plugins-description') . '</button> ';
 		echo '<button type="button" class="apd-cancel-button button">' . esc_html__('Cancel', 'admin-plugins-description') . '</button>';
+		echo '<span class="spinner"></span>';
 		echo '</div>';
-		echo '<a data-apd-plugin="' . esc_attr($plugin_file) . '" type="button" class="apd-delete-button">' . esc_html__('Delete description', 'admin-plugins-description') . '</a>';
 		echo '</div>';
-		echo '</div>';
+
+		echo '<div class="apd-error" role="alert"></div>';
+
+		// The "Add note" button for the meta links, for when the note is deleted.
+		echo '<template class="apd-add-template">' . $this->get_add_button($plugin_file, $name) . '</template>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in get_add_button().
 	}
 
-	public function add_description_link($links, $plugin_file)
+	/**
+	 * Add the "Add note" button to the plugin meta links of a plugin without a note.
+	 *
+	 * A plugin with a note has its actions in the note.
+	 *
+	 * @since    1.0.0
+	 * @param    array     $links          The plugin meta links.
+	 * @param    string    $plugin_file    The plugin file.
+	 * @param    array     $plugin_data    The plugin data.
+	 * @return   array
+	 */
+	public function add_description_link($links, $plugin_file, $plugin_data = array())
 	{
-		$icon = '<span class="dashicons dashicons-edit"></span>';
-		$link_add  = '<span class="apd-link add" data-apd-plugin="' . esc_attr($plugin_file) . '">' . $icon . __('Add description', 'admin-plugins-description') . '</span>';
-		$link_edit = '<span class="apd-link edit" data-apd-plugin="' . esc_attr($plugin_file) . '">' . $icon . __('Edit description', 'admin-plugins-description') . '</span>';
-		$links[] = $link_add . $link_edit;
+		if ('' === $this->get_plugin_description($plugin_file)) {
+			$links[] = $this->get_add_button($plugin_file, isset($plugin_data['Name']) ? $plugin_data['Name'] : $plugin_file);
+		}
+
 		return $links;
+	}
+
+	/**
+	 * Get the escaped HTML of the "Add note" button.
+	 *
+	 * @since    2.0.0
+	 * @param    string    $plugin_file    The plugin file.
+	 * @param    string    $name           The plugin name.
+	 * @return   string
+	 */
+	private function get_add_button($plugin_file, $name)
+	{
+		/* translators: %s: Plugin name. */
+		$label = sprintf(__('Add note for %s', 'admin-plugins-description'), $name);
+
+		return '<button type="button" class="button-link apd-link add" aria-expanded="false" aria-controls="' . esc_attr($this->get_form_id($plugin_file)) . '" aria-label="' . esc_attr($label) . '">'
+			. '<span class="dashicons dashicons-edit" aria-hidden="true"></span>'
+			. esc_html__('Add note', 'admin-plugins-description')
+			. '</button>';
+	}
+
+	/**
+	 * Get the HTML id of the note form of a plugin.
+	 *
+	 * @since    2.0.0
+	 * @param    string    $plugin_file    The plugin file.
+	 * @return   string
+	 */
+	private function get_form_id($plugin_file)
+	{
+		return 'apd-form-' . md5($plugin_file);
 	}
 
 	public function handle_ajax_request()
@@ -162,7 +259,7 @@ class Admin_Plugins_Description_Admin
 		check_ajax_referer('apd-nonce', 'nonce');
 
 		if (! current_user_can('activate_plugins')) {
-			wp_send_json_error(__('You are not allowed to manage plugin descriptions', 'admin-plugins-description'), 403);
+			wp_send_json_error(__('You are not allowed to manage plugin notes.', 'admin-plugins-description'), 403);
 		}
 
 		$descriptions = get_option('apd-descriptions', array());
@@ -171,7 +268,7 @@ class Admin_Plugins_Description_Admin
 		if (isset($_POST['description']) && !empty($_POST['description'])) {
 			$description = sanitize_textarea_field(wp_unslash($_POST['description']));
 		} else {
-			wp_send_json_error(__('Description cannot be empty', 'admin-plugins-description'));
+			wp_send_json_error(__('The note cannot be empty.', 'admin-plugins-description'));
 		}
 		if (isset($_POST['plugin'])) {
 			$plugin = sanitize_text_field(wp_unslash($_POST['plugin']));
@@ -180,7 +277,7 @@ class Admin_Plugins_Description_Admin
 		}
 
 		if (empty($description)) {
-			wp_send_json_error(__('Description cannot be empty', 'admin-plugins-description'));
+			wp_send_json_error(__('The note cannot be empty.', 'admin-plugins-description'));
 		} else {
 			$descriptions[$plugin] = $description;
 			update_option('apd-descriptions', $descriptions, false);
@@ -196,12 +293,12 @@ class Admin_Plugins_Description_Admin
 		check_ajax_referer('apd-nonce', 'nonce');
 
 		if (! current_user_can('activate_plugins')) {
-			wp_send_json_error(__('You are not allowed to manage plugin descriptions', 'admin-plugins-description'), 403);
+			wp_send_json_error(__('You are not allowed to manage plugin notes.', 'admin-plugins-description'), 403);
 		}
 
 		$descriptions = get_option('apd-descriptions', array());
 		if (empty($descriptions)) {
-			wp_send_json_error(__('There is no descriptions', 'admin-plugins-description'));
+			wp_send_json_error(__('There are no notes.', 'admin-plugins-description'));
 		}
 
 		if (isset($_POST['plugin'])) {

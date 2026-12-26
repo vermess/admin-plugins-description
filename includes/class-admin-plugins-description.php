@@ -161,7 +161,8 @@ class Admin_Plugins_Description
 
 		$plugin_i18n = new Admin_Plugins_Description_i18n();
 
-		$this->loader->add_action('plugins_loaded', $plugin_i18n, 'load_plugin_textdomain');
+		// On init: since WordPress 6.7 loading translations earlier triggers a notice.
+		$this->loader->add_action('init', $plugin_i18n, 'load_plugin_textdomain', 1);
 	}
 
 	/**
@@ -192,8 +193,8 @@ class Admin_Plugins_Description
 		$this->loader->add_action('load-plugins.php', $plugin_migration, 'migrate');
 		$this->loader->add_action('admin_enqueue_scripts', $plugin_admin, 'enqueue_styles');
 		$this->loader->add_action('admin_enqueue_scripts', $plugin_admin, 'enqueue_scripts');
-		$this->loader->add_filter('after_plugin_row_meta', $plugin_admin, 'add_description_form', 9999);
-		$this->loader->add_filter('plugin_row_meta', $plugin_admin, 'add_description_link', 9999, 2);
+		$this->loader->add_filter('after_plugin_row_meta', $plugin_admin, 'add_description_form', 9999, 2);
+		$this->loader->add_filter('plugin_row_meta', $plugin_admin, 'add_description_link', 9999, 3);
 		$this->loader->add_action('wp_ajax_apd_save_note', $plugin_admin, 'handle_ajax_request');
 		$this->loader->add_action('wp_ajax_apd_delete_note', $plugin_admin, 'handle_remove_description');
 

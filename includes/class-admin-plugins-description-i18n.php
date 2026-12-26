@@ -28,18 +28,26 @@ class Admin_Plugins_Description_i18n {
 
 
 	/**
-	 * Load the plugin text domain for translation.
+	 * Load the translations.
+	 *
+	 * WordPress uses only the language pack from translate.wordpress.org when
+	 * there is one, so strings added in a new version stay in English until they
+	 * are translated there. Both are loaded instead: the language pack first, so
+	 * its translations win, then the translations shipped with the plugin, which
+	 * fill in the strings the language pack does not have yet.
 	 *
 	 * @since    1.0.0
 	 */
 	public function load_plugin_textdomain() {
+		$domain = 'admin-plugins-description';
+		$locale = determine_locale();
 
-		load_plugin_textdomain(
-			'admin-plugins-description',
-			false,
-			dirname( dirname( plugin_basename( __FILE__ ) ) ) . '/languages/'
-		);
+		if ( 'en_US' === $locale ) {
+			return;
+		}
 
+		load_textdomain( $domain, WP_LANG_DIR . '/plugins/' . $domain . '-' . $locale . '.mo', $locale );
+		load_textdomain( $domain, plugin_dir_path( __DIR__ ) . 'languages/' . $domain . '-' . $locale . '.mo', $locale );
 	}
 
 
