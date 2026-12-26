@@ -127,6 +127,11 @@ class Admin_Plugins_Description
 		 */
 		require_once plugin_dir_path(dirname(__FILE__)) . 'admin/class-admin-plugins-description-status.php';
 
+		/**
+		 * The class responsible for showing notes and statuses on the Dashboard → Updates screen.
+		 */
+		require_once plugin_dir_path(dirname(__FILE__)) . 'admin/class-admin-plugins-description-updates.php';
+
 
 
 		/**
@@ -182,6 +187,8 @@ class Admin_Plugins_Description
 
 		$plugin_status = new Admin_Plugins_Description_Status($plugin_directory, $plugin_settings);
 
+		$plugin_updates = new Admin_Plugins_Description_Updates($plugin_directory, $plugin_settings, $plugin_status);
+
 		$this->loader->add_action('load-plugins.php', $plugin_migration, 'migrate');
 		$this->loader->add_action('admin_enqueue_scripts', $plugin_admin, 'enqueue_styles');
 		$this->loader->add_action('admin_enqueue_scripts', $plugin_admin, 'enqueue_scripts');
@@ -205,6 +212,8 @@ class Admin_Plugins_Description
 		$this->loader->add_action('admin_enqueue_scripts', $plugin_status, 'localize_script', 20);
 		// Before the note, which is added with priority 9999.
 		$this->loader->add_action('after_plugin_row_meta', $plugin_status, 'render_row', 9990);
+		// After enqueue_scripts, which registers the script.
+		$this->loader->add_action('admin_enqueue_scripts', $plugin_updates, 'localize_script', 20);
 	}
 
 	/**

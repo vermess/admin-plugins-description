@@ -19,6 +19,8 @@ PluginGuard (formerly Admin Plugins Description) shows on the plugins page why e
 
 Add a note to any plugin: what it is used for, who asked for it, what was changed in it or why it must not be updated. Notes can have multiple lines and are visible to every administrator who can manage plugins.
 
+Notes are also shown on the Dashboard → Updates screen, next to each plugin with an update, together with a warning when the plugin has not been updated for years. You see them right before you click Update.
+
 = Status on WordPress.org =
 
 After you enable it, PluginGuard shows next to each plugin:
@@ -76,12 +78,14 @@ The service is provided by WordPress.org: [privacy policy](https://wordpress.org
 
 1. Notes and WordPress.org status on the plugins page.
 2. Settings page.
+3. Notes and warnings on the Dashboard → Updates screen.
 
 == Changelog ==
 
 = 2.0.0 =
 * New name: PluginGuard – Plugin Notes & Status (formerly Admin Plugins Description). Your notes stay.
 * New: WordPress.org status next to each plugin: last update, not updated for over 2 years, closed with the date and the reason, not on WordPress.org. Off until an administrator enables it.
+* New: notes and warnings on the Dashboard → Updates screen.
 * New: settings page in Settings → PluginGuard.
 * New: option to keep notes and settings when the plugin is deleted.
 * Change: requires WordPress 6.5. On older versions notes were not shown.

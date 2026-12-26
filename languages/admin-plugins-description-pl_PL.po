@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Admin Plugins Description 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/admin-plugins-"
 "description\n"
-"POT-Creation-Date: 2026-12-17T22:17:37+00:00\n"
+"POT-Creation-Date: 2026-12-26T21:02:23+00:00\n"
 "PO-Revision-Date: 2024-09-03 17:46+0200\n"
 "Last-Translator: Michał Robak <hello@michalrobak.com>\n"
 "Language-Team: Michał Robak hello@michalrobak.pl\n"
@@ -47,55 +47,55 @@ msgstr "Michał Robak"
 msgid "https://michalrobak.pl/"
 msgstr "https://michalrobak.pl/"
 
-#: admin/class-admin-plugins-description-admin.php:128
+#: admin/class-admin-plugins-description-admin.php:130
 #: svn-local/tags/1.1.0/admin/class-admin-plugins-description-admin.php:128
 #: svn-local/trunk/admin/class-admin-plugins-description-admin.php:128
 msgid "Something went wrong. Reload the page and try again."
 msgstr "Coś poszło nie tak. Odśwież stronę i spróbuj ponownie."
 
-#: admin/class-admin-plugins-description-admin.php:137
+#: admin/class-admin-plugins-description-admin.php:139
 #: svn-local/tags/1.0.0/admin/class-admin-plugins-description-admin.php:110
 #: svn-local/tags/1.1.0/admin/class-admin-plugins-description-admin.php:137
 #: svn-local/trunk/admin/class-admin-plugins-description-admin.php:137
 msgid "Add custom description..."
 msgstr "Dodaj niestandardowy opis..."
 
-#: admin/class-admin-plugins-description-admin.php:141
+#: admin/class-admin-plugins-description-admin.php:143
 #: svn-local/tags/1.0.0/admin/class-admin-plugins-description-admin.php:112
 #: svn-local/tags/1.1.0/admin/class-admin-plugins-description-admin.php:141
 #: svn-local/trunk/admin/class-admin-plugins-description-admin.php:141
 msgid "Save plugin description"
 msgstr "Zapisz opis wtyczki"
 
-#: admin/class-admin-plugins-description-admin.php:142
+#: admin/class-admin-plugins-description-admin.php:144
 #: svn-local/tags/1.1.0/admin/class-admin-plugins-description-admin.php:142
 #: svn-local/trunk/admin/class-admin-plugins-description-admin.php:142
 msgid "Cancel"
 msgstr "Anuluj"
 
-#: admin/class-admin-plugins-description-admin.php:144
+#: admin/class-admin-plugins-description-admin.php:146
 #: svn-local/tags/1.0.0/admin/class-admin-plugins-description-admin.php:113
 #: svn-local/tags/1.1.0/admin/class-admin-plugins-description-admin.php:144
 #: svn-local/trunk/admin/class-admin-plugins-description-admin.php:144
 msgid "Delete description"
 msgstr "Usuń opis"
 
-#: admin/class-admin-plugins-description-admin.php:152
+#: admin/class-admin-plugins-description-admin.php:154
 #: svn-local/tags/1.0.0/admin/class-admin-plugins-description-admin.php:124
 #: svn-local/tags/1.1.0/admin/class-admin-plugins-description-admin.php:152
 #: svn-local/trunk/admin/class-admin-plugins-description-admin.php:152
 msgid "Add description"
 msgstr "Dodaj opis"
 
-#: admin/class-admin-plugins-description-admin.php:153
+#: admin/class-admin-plugins-description-admin.php:155
 #: svn-local/tags/1.0.0/admin/class-admin-plugins-description-admin.php:125
 #: svn-local/tags/1.1.0/admin/class-admin-plugins-description-admin.php:153
 #: svn-local/trunk/admin/class-admin-plugins-description-admin.php:153
 msgid "Edit description"
 msgstr "Edytuj opis"
 
-#: admin/class-admin-plugins-description-admin.php:163
-#: admin/class-admin-plugins-description-admin.php:197
+#: admin/class-admin-plugins-description-admin.php:165
+#: admin/class-admin-plugins-description-admin.php:199
 #: svn-local/tags/1.1.0/admin/class-admin-plugins-description-admin.php:163
 #: svn-local/tags/1.1.0/admin/class-admin-plugins-description-admin.php:197
 #: svn-local/trunk/admin/class-admin-plugins-description-admin.php:163
@@ -103,8 +103,8 @@ msgstr "Edytuj opis"
 msgid "You are not allowed to manage plugin descriptions"
 msgstr "Nie masz uprawnień do zarządzania opisami wtyczek"
 
-#: admin/class-admin-plugins-description-admin.php:172
-#: admin/class-admin-plugins-description-admin.php:181
+#: admin/class-admin-plugins-description-admin.php:174
+#: admin/class-admin-plugins-description-admin.php:183
 #: svn-local/tags/1.0.0/admin/class-admin-plugins-description-admin.php:140
 #: svn-local/tags/1.0.0/admin/class-admin-plugins-description-admin.php:149
 #: svn-local/tags/1.1.0/admin/class-admin-plugins-description-admin.php:172
@@ -114,8 +114,8 @@ msgstr "Nie masz uprawnień do zarządzania opisami wtyczek"
 msgid "Description cannot be empty"
 msgstr "Opis nie może być pusty"
 
-#: admin/class-admin-plugins-description-admin.php:177
-#: admin/class-admin-plugins-description-admin.php:208
+#: admin/class-admin-plugins-description-admin.php:179
+#: admin/class-admin-plugins-description-admin.php:210
 #: svn-local/tags/1.0.0/admin/class-admin-plugins-description-admin.php:145
 #: svn-local/tags/1.0.0/admin/class-admin-plugins-description-admin.php:172
 #: svn-local/tags/1.1.0/admin/class-admin-plugins-description-admin.php:177
@@ -125,7 +125,7 @@ msgstr "Opis nie może być pusty"
 msgid "Plugin identifier is missing"
 msgstr "Brak identyfikatora wtyczki"
 
-#: admin/class-admin-plugins-description-admin.php:202
+#: admin/class-admin-plugins-description-admin.php:204
 #: svn-local/tags/1.0.0/admin/class-admin-plugins-description-admin.php:166
 #: svn-local/tags/1.1.0/admin/class-admin-plugins-description-admin.php:202
 #: svn-local/trunk/admin/class-admin-plugins-description-admin.php:202
@@ -162,31 +162,31 @@ msgid "Not now"
 msgstr "Nie teraz"
 
 #: admin/class-admin-plugins-description-settings.php:211
-#: admin/class-admin-plugins-description-settings.php:233
+#: admin/class-admin-plugins-description-settings.php:234
 msgid "You are not allowed to change these settings."
 msgstr "Nie masz uprawnień do zmiany tych ustawień."
 
-#: admin/class-admin-plugins-description-settings.php:257
+#: admin/class-admin-plugins-description-settings.php:258
 msgid "The plugins have been checked."
 msgstr "Wtyczki zostały sprawdzone."
 
-#: admin/class-admin-plugins-description-settings.php:259
+#: admin/class-admin-plugins-description-settings.php:260
 msgid "WordPress.org could not be reached. Try again later."
 msgstr "Nie udało się połączyć z WordPress.org. Spróbuj ponownie później."
 
-#: admin/class-admin-plugins-description-settings.php:264
+#: admin/class-admin-plugins-description-settings.php:265
 msgid "WordPress.org plugin directory"
 msgstr "Katalog wtyczek WordPress.org"
 
-#: admin/class-admin-plugins-description-settings.php:267
+#: admin/class-admin-plugins-description-settings.php:268
 msgid "Plugin status"
 msgstr "Status wtyczek"
 
-#: admin/class-admin-plugins-description-settings.php:271
+#: admin/class-admin-plugins-description-settings.php:272
 msgid "Show the WordPress.org status next to each plugin"
 msgstr "Pokazuj status z WordPress.org przy każdej wtyczce"
 
-#: admin/class-admin-plugins-description-settings.php:274
+#: admin/class-admin-plugins-description-settings.php:275
 msgid ""
 "Shows whether a plugin is still available on WordPress.org, when it was last "
 "updated and whether it has been closed."
@@ -194,7 +194,7 @@ msgstr ""
 "Pokazuje, czy wtyczka jest nadal dostępna na WordPress.org, kiedy była "
 "ostatnio aktualizowana i czy nie została zamknięta."
 
-#: admin/class-admin-plugins-description-settings.php:277
+#: admin/class-admin-plugins-description-settings.php:278
 msgid ""
 "Once a day, when the plugins page is opened, the folder names of installed "
 "plugins are sent to WordPress.org. Notes, versions and personal data are not "
@@ -204,23 +204,23 @@ msgstr ""
 "wtyczek są wysyłane do WordPress.org. Notatki, wersje i dane osobowe nie są "
 "wysyłane."
 
-#: admin/class-admin-plugins-description-settings.php:278
+#: admin/class-admin-plugins-description-settings.php:279
 msgid "WordPress.org privacy policy"
 msgstr "Polityka prywatności WordPress.org"
 
-#: admin/class-admin-plugins-description-settings.php:284
+#: admin/class-admin-plugins-description-settings.php:285
 msgid "Data"
 msgstr "Dane"
 
-#: admin/class-admin-plugins-description-settings.php:287
+#: admin/class-admin-plugins-description-settings.php:288
 msgid "Deleting the plugin"
 msgstr "Usuwanie wtyczki"
 
-#: admin/class-admin-plugins-description-settings.php:291
+#: admin/class-admin-plugins-description-settings.php:292
 msgid "Keep notes and settings when the plugin is deleted"
 msgstr "Zachowaj notatki i ustawienia po usunięciu wtyczki"
 
-#: admin/class-admin-plugins-description-settings.php:294
+#: admin/class-admin-plugins-description-settings.php:295
 msgid ""
 "By default everything is removed from the database. Turn this on if you plan "
 "to install the plugin again."
@@ -228,15 +228,15 @@ msgstr ""
 "Domyślnie wszystko jest usuwane z bazy danych. Włącz tę opcję, jeśli "
 "planujesz ponownie zainstalować wtyczkę."
 
-#: admin/class-admin-plugins-description-settings.php:303
+#: admin/class-admin-plugins-description-settings.php:304
 msgid "Last check"
 msgstr "Ostatnie sprawdzenie"
 
-#: admin/class-admin-plugins-description-settings.php:309
+#: admin/class-admin-plugins-description-settings.php:310
 msgid "Not checked yet."
 msgstr "Jeszcze nie sprawdzono."
 
-#: admin/class-admin-plugins-description-settings.php:316
+#: admin/class-admin-plugins-description-settings.php:317
 msgid "Check now"
 msgstr "Sprawdź teraz"
 
@@ -300,3 +300,11 @@ msgstr "Zamknięta na WordPress.org. Powód: %s"
 #: admin/class-admin-plugins-description-status.php:225
 msgid "Closed on WordPress.org"
 msgstr "Zamknięta na WordPress.org"
+
+#: admin/class-admin-plugins-description-updates.php:81
+msgid "Note:"
+msgstr "Notatka:"
+
+#: admin/class-admin-plugins-description-updates.php:82
+msgid "Edit on the plugins page"
+msgstr "Edytuj na liście wtyczek"

@@ -64,7 +64,8 @@ class Admin_Plugins_Description_Admin
 	public function enqueue_styles($hook_suffix)
 	{
 
-		if ('plugins.php' !== $hook_suffix) {
+		// The plugins page and Dashboard → Updates, where the notes are shown too.
+		if (! in_array($hook_suffix, array('plugins.php', 'update-core.php'), true)) {
 			return;
 		}
 
@@ -98,7 +99,8 @@ class Admin_Plugins_Description_Admin
 	public function enqueue_scripts($hook_suffix)
 	{
 
-		if ('plugins.php' !== $hook_suffix) {
+		// The plugins page and Dashboard → Updates, where the notes are shown too.
+		if (! in_array($hook_suffix, array('plugins.php', 'update-core.php'), true)) {
 			return;
 		}
 

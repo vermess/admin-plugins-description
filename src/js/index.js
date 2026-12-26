@@ -31,6 +31,32 @@ import '../scss/index.scss';
             });
         }
 
+        // Dashboard → Updates: show the note and the warning below each plugin.
+        // The table has no hook, but each checkbox holds the plugin file.
+        if (window.apdUpdates && apdUpdates.plugins) {
+            $('#update-plugins-table input[name="checked[]"]').each(function () {
+                const plugin = $(this).val();
+                if (!Object.prototype.hasOwnProperty.call(apdUpdates.plugins, plugin)) {
+                    return;
+                }
+                const data = apdUpdates.plugins[plugin];
+                const $info = $('<div class="apd-update-info"></div>');
+                if (data.status) {
+                    // The server sends escaped HTML.
+                    $info.append($('<div class="apd-status"></div>').html(data.status));
+                }
+                if (data.note) {
+                    $('<div class="apd-update-note"></div>')
+                        .append($('<strong></strong>').text(apdUpdates.noteLabel + ' '))
+                        .append($('<span class="apd-description"></span>').text(data.note))
+                        .append(' ')
+                        .append($('<a></a>').attr('href', apdUpdates.editUrl).text(apdUpdates.editLabel))
+                        .appendTo($info);
+                }
+                $(this).closest('tr').find('td.plugin-title').append($info);
+            });
+        }
+
         $('.apd-link').each(function () {
             if ($(this).closest('.column-description').find('.apd-description').text().length > 0) {
                 $(this).closest('.column-description').find('.apd-link.edit').show();

@@ -110,3 +110,54 @@ a.apd-status-info:hover {
     color: #d63638;
   }
 }
+
+// Dashboard → Updates.
+.apd-update-info {
+  clear: left;
+  // In line with the text next to the 64px plugin icon.
+  margin: 0 0 8px 74px;
+
+  .apd-status {
+    margin: 0 0 6px;
+  }
+
+  // The updates table styles .plugin-title .dashicons as a large plugin icon.
+  .apd-status-badge {
+    .dashicons {
+      float: none;
+      padding: 0;
+      width: 16px;
+      height: 16px;
+    }
+
+    .dashicons::before {
+      padding: 0;
+      background: none;
+      box-shadow: none;
+      font-size: 16px;
+      color: inherit;
+    }
+  }
+}
+
+// Links in the updates table are underlined; the badge is not, as on the plugins page.
+#update-plugins-table .apd-status-badge {
+  text-decoration: none;
+
+  &:hover,
+  &:focus {
+    text-decoration: underline;
+  }
+}
+
+.apd-update-note {
+  padding: 6px 10px;
+  border-left: 4px solid #72aee6;
+  background: #f0f6fc;
+
+  .apd-description {
+    // Keep the line breaks of a multi-line note.
+    display: block;
+    margin: 2px 0;
+  }
+}
