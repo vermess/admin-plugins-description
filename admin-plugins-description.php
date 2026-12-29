@@ -16,7 +16,7 @@
  * Plugin Name:       PluginGuard – Plugin Notes & Status
  * Plugin URI:        https://michalrobak.pl/admin-plugins-description
  * Description:       Notes for your plugins and their status on WordPress.org: closed, not updated for years or not in the directory.
- * Version:           1.1.0
+ * Version:           2.0.0
  * Requires at least: 6.5
  * Requires PHP:      7.2
  * Author:            Michał Robak
@@ -37,7 +37,7 @@ if ( ! defined( 'WPINC' ) ) {
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define( 'ADMIN_PLUGINS_DESCRIPTION_VERSION', '1.1.0' );
+define( 'ADMIN_PLUGINS_DESCRIPTION_VERSION', '2.0.0' );
 
 /**
  * The code that runs during plugin activation.
